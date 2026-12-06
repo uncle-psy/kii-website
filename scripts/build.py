@@ -130,6 +130,6 @@ doc='''<!doctype html>
 <meta property="og:description" content="Planetary purpose. Individual agency. Collective power. Working together for a Renewal Economy.">
 <meta property="og:image" content="https://www.kinship.institute/assets/artwork/woodland-ceremony-1672.webp"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:image:alt" content="Woodland artwork of people gathered around a fire.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kinship Intelligence Institute"><meta name="twitter:description" content="Planetary purpose. Individual agency. Collective power."><meta name="twitter:image" content="https://www.kinship.institute/assets/artwork/woodland-ceremony-1672.webp">
-'''+f'<script type="application/ld+json">{json.dumps(schema)}</script><script src="/assets/site.js" defer></script></head><body id="top">'+header+'<main id="main">'+hero+renewal+intelligence+economics+social+dimensions+work+benefit+origins+leadership+practice+contact+'</main>'+footer+'</body></html>'
+'''+f'<script type="application/ld+json">{json.dumps(schema)}</script><script src="/assets/site.js" defer></script></head><body id="top">'+header+'<main id="main" tabindex="-1">'+hero+renewal+intelligence+economics+social+dimensions+work+benefit+origins+leadership+practice+contact+'</main>'+footer+'</body></html>'
 (ROOT/'index.html').write_text(doc)
 print('Built index.html with',len(peoplefiles),'directors and',len(dimensiondata),'interconnected dimensions.')
