@@ -10,7 +10,7 @@ export default {async fetch(request){
   }catch(error){
     const status=error instanceof InputError?error.status:503;
     const message=error instanceof InputError?error.message:'We could not confirm that your inquiry was saved. Your details are still here. Please try again or email david@kiduna.ai.';
-    if(!(error instanceof InputError))console.error('Partnership save failed', {name:error?.name, detail:String(error?.message||'').replace(/https?:\/\/\S+/g,'[URL]').replace(/(?:vercel_blob_rw_|re_)[A-Za-z0-9_]+/g,'[credential]').slice(0,300)});
+    if(!(error instanceof InputError))console.error('Partnership save failed',error?.constructor?.name);
     return Response.json({ok:false,error:message},{status,headers});
   }
 }};

@@ -13,12 +13,15 @@
 
 ## Submission service
 
-- Fourteen automated backend tests passed: validation, attachments, required fields, conditional fields, durable saving before notification, failure retry, duplicate prevention, rate limiting, origin checks, configuration checks, and retry authorization.
-- Staging rejects submissions with an honest unavailable message while email configuration is incomplete. It does not show a false success confirmation.
+- Seventeen automated backend and storage-adapter tests passed: validation, attachments, required fields, conditional fields, durable saving before notification, failure retry, duplicate prevention, rate limiting, origin checks, configuration checks, and retry authorization.
+- Missing-configuration errors were verified in staging before email connection; success confirmation was verified on the live form after connection.
 - Private Vercel Blob store and retry secret are configured for preview and production.
-- Existing Resend connection is pending user approval for Vercel's requested domain permissions.
-- Actual private-record persistence, attachment retrieval, and receipt at david@kiduna.ai still require an end-to-end test after that connection.
+- With user approval, connected the existing kiduna-email Resend service to preview and production. kiduna.ai is verified; the sender is Kinship Intelligence Institute <partnerships@kiduna.ai>.
+- Two synthetic inquiries reached david@kiduna.ai in the Inbox. The attachment-bearing inquiry retained its conditional answers and original 201-byte test document; the received attachment text matches the original.
+- Inspected the private saved record and verified its sent status and provider message ID.
+- Manually ran the scheduled retry and verified it recovered the previously pending attachment inquiry. Retry schedule is active every 15 minutes.
+- Corrected real SDK conflict detection and requested uncompressed record reads to preserve strong ETags for conditional delivery claims. Regression tests cover both.
 
 ## Release status
 
-The feature branch is deployed for review. Production remains on the pre-rebuild version until the email connection and end-to-end checks pass. See README.md for the rollback checkpoint and deployment workflow.
+Published through the existing main branch to https://kinship.institute/ (redirects to https://www.kinship.institute/). Vercel production is Ready. Private persistence, actual inbox delivery, supporting attachment, and retry recovery are verified. See README.md for the rollback checkpoint and deployment workflow.
