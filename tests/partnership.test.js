@@ -49,3 +49,21 @@ test('repeated submission is idempotent and cannot overwrite another payload',as
 test('limits a connection to five new inquiries per hour without saving raw IPs',async()=>{const store=memoryStore();const svc=createPartnershipService({store,env,sendMail:async()=>'mail'});for(let i=0;i<5;i++)await svc.submit(request(form()));await assert.rejects(svc.submit(request(form())),/Several inquiries/);assert.ok(!JSON.stringify([...store.values]).includes('192.0.2.10'));});
 test('retry route requires an exact secret',()=>{assert.equal(authorizedCron(new Request('https://example.org',{headers:{Authorization:'Bearer test-only-secret'}}),'test-only-secret'),true);assert.equal(authorizedCron(new Request('https://example.org'),'test-only-secret'),false);assert.equal(authorizedCron(new Request('https://example.org'),''),false);});
 test('rejects unsupported request bodies and spam honeypot',async()=>{await assert.rejects(readBoundedForm(new Request('https://example.org',{method:'POST',body:'bad'})),/partnership form/);await assert.rejects(parseSubmission(form({_gotcha:'spam'})));});
+
+// Exercise the SDK's actual error classes: their .name property is "Error".
+test('recognizes actual Blob conditional-write and existing-file conflicts',async()=>{
+  const {store}=await import('../lib/services.js');
+  const {BlobError,BlobPreconditionFailedError,BlobAccessError}=await import('@vercel/blob');
+  assert.equal(store.isConflict(new BlobPreconditionFailedError()),true);
+  assert.equal(store.isConflict(new BlobError('This blob already exists, use `allowOverwrite: true` if you want to overwrite it.')),true);
+  assert.equal(store.isConflict(new BlobAccessError()),false);
+});
+test('a delivery-state error after durable saving remains accepted and retryable',async()=>{
+  const store=memoryStore();const update=store.update;let fail=true,sends=0;
+  store.update=async(...args)=>{if(fail)throw new Error('Temporary update failure');return update(...args);};
+  const svc=createPartnershipService({store,env,sendMail:async()=>{sends++;return 'recovered';}});
+  const id=randomUUID();const first=await svc.submit(request(form({submission_id:id})));
+  assert.equal(first.ok,true);assert.equal(first.notification,'pending');assert.equal(sends,0);
+  fail=false;const second=await svc.submit(request(form({submission_id:id})));
+  assert.equal(second.notification,'sent');assert.equal(sends,1);
+});
