@@ -1,0 +1,86 @@
+[
+  {
+    "file": "assets/artwork/woodland-ceremony-640.webp",
+    "bytes": 87756,
+    "width": 640,
+    "height": 360,
+    "source_sha256": "8aecd387c2b96d5c5450b6938e7a61d03b412b3f194cf7dc18053916c0bb4df0"
+  },
+  {
+    "file": "assets/artwork/woodland-ceremony-1024.webp",
+    "bytes": 187508,
+    "width": 1024,
+    "height": 576,
+    "source_sha256": "8aecd387c2b96d5c5450b6938e7a61d03b412b3f194cf7dc18053916c0bb4df0"
+  },
+  {
+    "file": "assets/artwork/woodland-ceremony-1672.webp",
+    "bytes": 347186,
+    "width": 1672,
+    "height": 941,
+    "source_sha256": "8aecd387c2b96d5c5450b6938e7a61d03b412b3f194cf7dc18053916c0bb4df0"
+  },
+  {
+    "file": "assets/artwork/constellation-commons-640.webp",
+    "bytes": 89244,
+    "width": 640,
+    "height": 360,
+    "source_sha256": "821d56c2f833a674923c1a8b870d612cc7533ac32804a884cd9c6cae54fd18a0"
+  },
+  {
+    "file": "assets/artwork/constellation-commons-1024.webp",
+    "bytes": 202858,
+    "width": 1024,
+    "height": 576,
+    "source_sha256": "821d56c2f833a674923c1a8b870d612cc7533ac32804a884cd9c6cae54fd18a0"
+  },
+  {
+    "file": "assets/artwork/constellation-commons-1672.webp",
+    "bytes": 429266,
+    "width": 1672,
+    "height": 941,
+    "source_sha256": "821d56c2f833a674923c1a8b870d612cc7533ac32804a884cd9c6cae54fd18a0"
+  },
+  {
+    "file": "assets/artwork/living-workshop-640.webp",
+    "bytes": 78766,
+    "width": 640,
+    "height": 360,
+    "source_sha256": "02cb9dbe73e281ec911579824cef346a2566a426311c60584cf11edb6df72021"
+  },
+  {
+    "file": "assets/artwork/living-workshop-1024.webp",
+    "bytes": 175596,
+    "width": 1024,
+    "height": 576,
+    "source_sha256": "02cb9dbe73e281ec911579824cef346a2566a426311c60584cf11edb6df72021"
+  },
+  {
+    "file": "assets/artwork/living-workshop-1672.webp",
+    "bytes": 347956,
+    "width": 1672,
+    "height": 941,
+    "source_sha256": "02cb9dbe73e281ec911579824cef346a2566a426311c60584cf11edb6df72021"
+  },
+  {
+    "file": "assets/artwork/living-world-640.webp",
+    "bytes": 125068,
+    "width": 640,
+    "height": 360,
+    "source_sha256": "76efb9847e387f6d355e66d423f1f3d4b5849a9a5b2832bc92fa5a4e2a819fbe"
+  },
+  {
+    "file": "assets/artwork/living-world-1024.webp",
+    "bytes": 295042,
+    "width": 1024,
+    "height": 576,
+    "source_sha256": "76efb9847e387f6d355e66d423f1f3d4b5849a9a5b2832bc92fa5a4e2a819fbe"
+  },
+  {
+    "file": "assets/artwork/living-world-1672.webp",
+    "bytes": 652720,
+    "width": 1672,
+    "height": 941,
+    "source_sha256": "76efb9847e387f6d355e66d423f1f3d4b5849a9a5b2832bc92fa5a4e2a819fbe"
+  }
+]

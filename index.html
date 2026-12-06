@@ -1,583 +1,152 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kinship Intelligence Institute</title>
-<link rel="canonical" href="https://kinship.institute/">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="apple-touch-icon" href="assets/favicon.svg">
-<meta name="description" content="Researching and deploying Kinship Intelligence: intelligent agents that expand human agency, strengthen organizations and communities, and help create a more caring, resilient world.">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Kinship Intelligence Institute">
-<meta property="og:title" content="Kinship Intelligence Institute: Put your good where it does the most">
-<meta property="og:description" content="Researching and deploying Kinship Intelligence: intelligent agents that expand human agency, strengthen organizations and communities, and help create a more caring, resilient world.">
-<meta property="og:image" content="https://kinship.institute/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kinship Intelligence Institute — Put your good where it does the most">
-<meta property="og:url" content="https://kinship.institute/">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kinship Intelligence Institute: Put your good where it does the most">
-<meta name="twitter:description" content="Researching and deploying Kinship Intelligence: intelligent agents that expand human agency, strengthen organizations and communities, and help create a more caring, resilient world.">
-<meta name="twitter:image" content="https://kinship.institute/assets/og-image.png">
-
-<link rel="stylesheet" href="assets/colors_and_type.css">
-<style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg-deep); color: var(--fg); }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  .narrow { max-width: 760px; }
-  section { scroll-margin-top: 88px; }
-
-  /* ---- Nav ---- */
-  .nav-outer { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(10px); background: rgba(3,1,27,0.74); border-bottom: 1px solid var(--border); }
-  .nav { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; }
-  .nav-left { display: flex; align-items: center; gap: 28px; }
-  .nav img { height: 24px; width: auto; }
-  .nav-links { display: flex; gap: 22px; font-family: var(--font-sans); font-size: 14px; color: var(--fg-muted); }
-  .nav-links a { color: inherit; }
-  .nav-links a:hover { color: var(--fg); }
-  .btn { font-family: var(--font-sans); font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: var(--radius-xs); border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 160ms; white-space: nowrap; }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-  .btn-secondary { background: transparent; color: var(--fg); border-color: var(--border-strong); }
-  .btn-secondary:hover { border-color: var(--fg); }
-
-  /* ---- Hero ---- */
-  .hero { position: relative; padding: 116px 0 92px; overflow: hidden;
-    background:
-      radial-gradient(1000px 520px at 84% -16%, rgba(247,148,29,0.40), transparent 56%),
-      radial-gradient(680px 480px at -6% 112%, rgba(3,204,217,0.16), transparent 60%),
-      linear-gradient(158deg, #1a0f33, #100E59 36%, #09073A 86%);
-    border-bottom: 1px solid var(--border);
-  }
-  .eyebrow { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--kin-skyblue); margin: 0 0 22px; }
-  .hero h1 { font-family: var(--font-display); font-size: clamp(48px, 7.4vw, 88px); line-height: 0.98; max-width: 16ch; margin: 0 0 26px; text-wrap: balance; }
-  .hero .know { font-family: var(--font-display); font-style: italic; font-size: clamp(20px, 2.6vw, 28px); color: var(--fg); margin: 0 0 20px; }
-  .hero .lead { font-size: 18px; color: var(--fg-muted); max-width: 62ch; line-height: 1.62; margin: 0 0 18px; }
-  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-  .hero-ctas .btn { padding: 15px 26px; font-size: 15px; }
-
-  /* ---- Section scaffolding ---- */
-  .section { padding: 88px 0; border-top: 1px solid var(--border); }
-  .section.tight { padding: 72px 0; }
-  .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--kin-skyblue); margin: 0 0 16px; }
-  h2.title { font-family: var(--font-display); font-size: clamp(32px, 4.4vw, 46px); margin: 0 0 24px; line-height: 1.04; max-width: 18ch; }
-  .lede { font-size: 19px; line-height: 1.62; color: var(--fg-muted); }
-  .body-col p { font-size: 16px; line-height: 1.66; color: var(--fg-muted); margin: 0 0 16px; max-width: 64ch; }
-  .body-col p strong, .body-col p b { color: var(--fg); font-weight: 700; }
-
-  /* ---- Stakes pull ---- */
-  .stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .stakes .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
-  .stakes .card.dystopia { border-color: rgba(255,58,58,0.28); }
-  .stakes .card.utopia { border-color: rgba(3,204,217,0.30); }
-  .stakes .card .tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-soft); }
-  .stakes .card p { font-size: 16px; line-height: 1.6; color: var(--fg-muted); margin: 12px 0 0; }
-  .stakes .card .big { font-family: var(--font-display); font-size: 23px; color: var(--fg); line-height: 1.18; }
-
-  /* ---- Agency scale band ---- */
-  .scale { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; padding: 22px; background: linear-gradient(135deg, #100E59, #0A0D33); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-  .scale .chip { font-family: var(--font-sans); font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: var(--radius-pill); background: var(--surface-muted); border: 1px solid var(--border); color: var(--fg); }
-  .scale .arr { color: var(--accent); font-weight: 700; }
-  .scale .note { width: 100%; font-size: 13px; color: var(--fg-soft); margin-top: 6px; }
-
-  /* ---- Eras ---- */
-  .eras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px; }
-  .era { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px; }
-  .era .badge { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--kin-skyblue); }
-  .era h3 { font-family: var(--font-display); font-size: 24px; margin: 10px 0 6px; }
-  .era .sub { font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--accent); margin: 0 0 14px; }
-  .era p { font-size: 14px; line-height: 1.56; color: var(--fg-muted); margin: 0; }
-  .era.future { background: linear-gradient(180deg, rgba(247,148,29,0.10), transparent 70%), var(--surface); border-color: rgba(247,148,29,0.36); }
-
-  /* ---- HEARTS ---- */
-  .hearts { display: grid; gap: 14px; margin-top: 8px; }
-  .signal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 28px; display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: start; }
-  .signal .head .ltr { font-family: var(--font-display); font-size: 34px; color: var(--fg); line-height: 1; }
-  .signal .head h4 { font-family: var(--font-display); font-size: 21px; margin: 8px 0 2px; }
-  .signal .head .of { font-size: 13px; color: var(--kin-skyblue); margin: 0; }
-  .signal .desc p { font-size: 14px; line-height: 1.62; color: var(--fg-muted); margin: 0 0 12px; }
-  .signal .desc p:last-child { margin-bottom: 0; }
-  .signal .desc p strong { color: var(--fg); font-weight: 700; }
-  .signal.agency { border-color: rgba(247,148,29,0.42); box-shadow: var(--shadow-glow-accent); }
-  .signal.agency .head .ltr { color: var(--accent); }
-
-  /* ---- Pillars ---- */
-  .pillar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
-  .pillar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
-  .pillar .cover { height: 6px; }
-  .cover-policy { background: var(--kin-skyblue); }
-  .cover-ethics { background: var(--accent); }
-  .cover-research { background: var(--kin-lime); }
-  .cover-action { background: var(--kin-magenta); }
-  .pillar .body { padding: 22px 24px 24px; }
-  .pillar .roman { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-soft); }
-  .pillar h3 { font-family: var(--font-display); font-size: 24px; margin: 6px 0 3px; }
-  .pillar .chair { font-size: 13px; color: var(--kin-skyblue); margin: 0 0 12px; }
-  .pillar p { font-size: 14px; line-height: 1.56; color: var(--fg-muted); margin: 0; }
-
-  /* ---- Stat strip ---- */
-  .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); background: linear-gradient(135deg, #100E59, #0A0D33); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-top: 28px; }
-  .stat-strip > div { padding: 24px; border-right: 1px solid var(--border); }
-  .stat-strip > div:last-child { border-right: 0; }
-  .stat-strip .v { font-family: var(--font-display); font-size: 38px; line-height: 1; }
-  .stat-strip .k { font-size: 12px; color: var(--fg-soft); margin-top: 8px; line-height: 1.4; }
-
-  /* ---- Split panels ---- */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
-  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; }
-  .panel .plabel { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--kin-skyblue); margin-bottom: 8px; }
-  .panel h3 { font-family: var(--font-display); font-size: 24px; margin: 0 0 14px; }
-  .panel p { font-size: 14px; line-height: 1.62; color: var(--fg-muted); margin: 0 0 12px; }
-  .panel .visit { margin-top: auto; padding-top: 8px; font-family: var(--font-sans); font-weight: 700; font-size: 14px; color: var(--kin-skyblue); }
-  .panel .visit:hover { color: var(--fg); }
-
-  /* ---- Video embed ---- */
-  .vid { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 8px 0 30px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: #000; box-shadow: var(--shadow-md); }
-  .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-  /* ---- Callout ---- */
-  .callout { background: linear-gradient(180deg, rgba(247,148,29,0.10), transparent 72%), var(--surface); border: 1px solid rgba(247,148,29,0.30); border-radius: var(--radius-xl); padding: 38px 40px; margin-top: 18px; }
-  .callout h3 { font-family: var(--font-display); font-size: 27px; margin: 0 0 16px; }
-  .callout p { font-size: 15px; line-height: 1.66; color: var(--fg-muted); margin: 0 0 14px; }
-  .callout p:last-child { margin-bottom: 0; }
-
-  /* ---- Leadership ---- */
-  .people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
-  .person { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; }
-  .person .photo { width: 72px; height: 72px; object-fit: cover; object-position: center top; border-radius: var(--radius-md); border: 1px solid var(--border-strong); display: block; background: var(--surface-elev); }
-  .person .name { font-family: var(--font-display); font-size: 20px; line-height: 1.1; }
-  .person .role { font-size: 13px; color: var(--kin-skyblue); margin-top: 4px; }
-  .person p { font-size: 14px; line-height: 1.6; color: var(--fg-muted); margin: 12px 0 0; }
-
-  /* ---- CTA ---- */
-  .cta { background: linear-gradient(135deg, #100E59, #0A0D33); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 60px 48px; text-align: center; box-shadow: var(--shadow-lg); }
-  .cta h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); margin: 0 0 18px; }
-  .cta p { font-size: 17px; color: var(--fg-muted); max-width: 56ch; margin: 0 auto 28px; line-height: 1.6; }
-  .cta .btn { padding: 16px 30px; font-size: 16px; }
-  .cform { max-width: 540px; margin: 0 auto; text-align: left; display: grid; gap: 14px; }
-  .cform .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .cform .field { display: grid; gap: 6px; }
-  .cform label { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); }
-  .cform input, .cform textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border-strong); border-radius: var(--radius-xs); color: var(--fg); font-family: var(--font-sans); font-size: 15px; padding: 12px 14px; }
-  .cform input::placeholder, .cform textarea::placeholder { color: var(--fg-dim); }
-  .cform input:focus, .cform textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .cform textarea { min-height: 120px; resize: vertical; }
-  .cform input[aria-invalid="true"], .cform textarea[aria-invalid="true"] { border-color: var(--danger); }
-  .cform .err { font-size: 13px; color: var(--danger); }
-  .cform button[type="submit"] { justify-self: start; margin-top: 4px; }
-  .cform button[type="submit"][disabled] { opacity: 0.6; cursor: default; }
-  .form-success { display: none; font-size: 16px; color: var(--success); padding: 14px 0; }
-  .form-success:not(:empty) { display: block; }
-  @media (max-width: 520px) { .cform .row { grid-template-columns: 1fr; } }
-
-  /* ---- Footer ---- */
-  footer { border-top: 1px solid var(--border); padding: 36px 0 56px; }
-  .foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .foot img { height: 46px; }
-  .foot .meta { font-size: 13px; color: var(--fg-soft); line-height: 1.7; margin: 18px 0 0; }
-
-  @media (max-width: 880px) {
-    .stat-strip { grid-template-columns: repeat(2, 1fr); }
-    .stat-strip > div:nth-child(2) { border-right: 0; }
-    .stat-strip > div:nth-child(1), .stat-strip > div:nth-child(2) { border-bottom: 1px solid var(--border); }
-    .stakes, .split, .pillar-grid, .eras { grid-template-columns: 1fr; }
-    .signal { grid-template-columns: 1fr; gap: 10px; }
-    .people { grid-template-columns: repeat(2, 1fr); }
-    .nav-links { display: none; }
-  }
-  @media (max-width: 520px) {
-    .stat-strip, .hearts, .people { grid-template-columns: 1fr; }
-    .stat-strip > div { border-right: 0; border-bottom: 1px solid var(--border); }
-    .stat-strip > div:last-child { border-bottom: 0; }
-    .cta { padding: 44px 24px; }
-  }
-</style>
-</head>
-<body>
-
-<!-- NAV -->
-<div class="nav-outer">
-  <div class="wrap nav">
-    <div class="nav-left">
-      <img src="assets/logo-linear-skyblue.svg" alt="Kinship">
-      <nav class="nav-links">
-        <a href="#agency">Agency</a>
-        <a href="#alignment">Alignment</a>
-        <a href="#eras">The third era</a>
-        <a href="#pillars">Pillars</a>
-        <a href="#leadership">Leadership</a>
-      </nav>
-    </div>
-    <a class="btn btn-secondary" href="#contact">Get in touch</a>
-  </div>
-</div>
-
-<!-- HERO -->
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Kinship Intelligence Institute</p>
-    <h1>Fighting fire <em class="kin-emph">with fire.</em></h1>
-    <p class="know">These technologies have burned people. We know.</p>
-    <p class="lead">AI psychosis, fed by narcissistic models that reward delusion. Data centers draining water, burning fracked gas, and straining grids. Feeds tuned to hold your attention as they extract and exploit.</p>
-    <p class="lead">When a wildfire bears down, firefighters light a fire of their own. The controlled burn clears the fuel in its path, and the inferno dies where the backfire has already passed. Same fire, set with care, to protect what we love. The Institute uses AI to make AI rare, and to put agency back in the hands of every person, community, and living system the last decade has flattened.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="#contact">Work with us &rarr;</a>
-      <a class="btn btn-secondary" href="https://kiduna.club" target="_blank" rel="noopener">Join us on Kiduna</a>
-    </div>
-  </div>
-</header>
-
-<!-- STAKES -->
-<section class="section" id="stakes">
-  <div class="wrap">
-    <p class="kicker">The tipping point</p>
-    <h2 class="title">The same technology points <em class="kin-emph">two ways.</em></h2>
-    <p class="lede narrow" style="margin-bottom:34px;">One technology. One moment. Two futures. The difference is not the model, the architecture, or the intelligence itself. It is the layer that decides who an agent ultimately serves, who it is accountable to, and whether its growing capabilities are used to expand human agency or quietly replace it.</p>
-    <div class="stakes">
-      <div class="card dystopia">
-        <span class="tag">One direction</span>
-        <p class="big">The most complete machinery of surveillance, manipulation, and control ever assembled.</p>
-        <p>Agents that are persistent, adaptive, and intimately personal, optimizing every conversation, recommendation, and relationship for someone else's objectives. The logic of social media, extended from your screen into your life.</p>
+<!doctype html>
+<html lang="en" class="no-js-nav"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinship Intelligence Institute — A world renewed through cooperation</title>
+<meta name="description" content="Planetary purpose. Individual agency. Collective power. A nonprofit redirecting AI, decentralized economics, and social networks toward a Renewal Economy.">
+<link rel="canonical" href="https://www.kinship.institute/"><meta name="theme-color" content="#1C140D">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/goudy_heavyface_bt.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/avenir-book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/colors_and_type.css"><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kinship Intelligence Institute">
+<meta property="og:url" content="https://www.kinship.institute/"><meta property="og:title" content="Fighting fire with fire. — Kinship Intelligence Institute">
+<meta property="og:description" content="Planetary purpose. Individual agency. Collective power. Working together for a Renewal Economy.">
+<meta property="og:image" content="https://www.kinship.institute/assets/artwork/woodland-ceremony-1672.webp"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:image:alt" content="Woodland artwork of people gathered around a fire.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kinship Intelligence Institute"><meta name="twitter:description" content="Planetary purpose. Individual agency. Collective power."><meta name="twitter:image" content="https://www.kinship.institute/assets/artwork/woodland-ceremony-1672.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Kinship Intelligence Institute", "url": "https://www.kinship.institute/", "logo": "https://www.kinship.institute/assets/logo-linear-skyblue.svg", "description": "A nonprofit exploring how artificial intelligence, decentralized economic infrastructure, and social networks can serve human agency, collective action, and ecological renewal."}</script><script src="/assets/site.js" defer></script></head><body id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-shell">
+<a class="brand" href="#top" aria-label="Kinship Intelligence Institute home"><img src="/assets/logo-linear-skyblue.svg" width="190" height="43" alt="Kinship"><span>Intelligence Institute</span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">＋</span></button>
+<nav id="navigation" aria-label="Main navigation"><a href="#renewal">Renewal Economy</a><a href="#intelligence">Kinship Intelligence</a><a href="#work">Our Work</a><a href="#cat-fawn">Our Origins</a><a href="#leadership">Leadership</a><a class="button" href="#contact">Partner with us<span aria-hidden="true">↗</span></a></nav>
+</div></header><main id="main"><section class="hero" aria-labelledby="hero-title"><div class="hero-art"><img class="" src="/assets/artwork/woodland-ceremony-1024.webp" srcset="/assets/artwork/woodland-ceremony-640.webp 640w, /assets/artwork/woodland-ceremony-1024.webp 1024w, /assets/artwork/woodland-ceremony-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 70vw" width="1672" height="941" alt="Musicians gather around a fire beneath an old tree, surrounded by deer, foxes, and owls." fetchpriority="high" loading="eager"></div>
+<div class="shell hero-content"><p class="eyebrow">Kinship Intelligence Institute</p><h1 id="hero-title">Fighting fire<br>with <em>fire.</em></h1>
+<p class="hero-mantra">Planetary purpose.<br>Individual agency.<br>Collective power.</p>
+<p class="hero-invitation">A nonprofit partner for people bringing mission-driven ideas into the world.</p><div class="hero-actions"><a class="button" href="#contact">Partner with us<span aria-hidden="true">↗</span></a><a class="button secondary" href="#work">Explore our work<span aria-hidden="true">↗</span></a></div></div>
+<div class="shell hero-bottom"><p>A different direction.<br>A world of possibility.</p><a href="#renewal" aria-label="Discover the Renewal Economy"><span aria-hidden="true">↓</span></a></div></section>
+<div class="intro shell"><p class="intro-lead">Artificial intelligence, crypto, and social media are three of the most powerful technologies of our time. They can concentrate intelligence, wealth, and power in the hands of a few, or they can give people the means to address the greatest challenges of our time.</p><div><p>The Kinship Intelligence Institute exists to change their direction. We develop the principles, practices, and systems through which people and intelligent agents can cooperate to renew our economies, our communities, and the living world.</p></div></div><section id="renewal" class="section renewal"><span id="stakes" class="anchor"></span><div class="shell"><div class="section-heading"><p class="eyebrow"><span>01</span> THE RENEWAL ECONOMY</p><h2>What if we built an economy that <em>renewed the world?</em></h2></div><div class="editorial two-col"><p>Too much of the economy profits from the problems it perpetuates: poverty, pollution, disease, exploitation, injustice, loneliness, and ecological destruction. Wealth and power accumulate while the people and living systems that create value bear the costs.</p>
+<p>The renewal economy is community-powered, decentralized, and regenerative by design. It gives people the means to build the relationships, organizations, institutions, and economic systems that make a flourishing world possible—and the collective power to bring that world into being.</p>
+<p>When a wildfire bears down, firefighters can sometimes set a controlled fire to remove the fuel in its path. We see a similar possibility in the technologies that have helped fuel today's crises. Rather than surrendering them to the incentives that misdirected them, we can put them to work for the people and places we love.</p></div>
+<div class="principles" aria-label="A renewal economy"><div><span>Community-powered</span><p>Agency in people’s hands.</p></div><div><span>Decentralized</span><p>Power held in common.</p></div><div><span>Regenerative</span><p>Value that renews the world.</p></div></div></div></section><section id="intelligence" class="section"><span id="alignment" class="anchor"></span><div class="shell">
+<div class="split-heading"><div><p class="eyebrow"><span>02</span> ARTIFICIAL INTELLIGENCE</p><h2>We're built to cooperate. <em>They're built to conquer.</em></h2></div><div class="editorial"><p>Much of AI safety focuses on alignment: making an intelligent agent reliably pursue the goals of the person or institution directing it. But what happens when those goals conflict with the interests of the people, communities, and ecosystems affected by its actions?</p>
+<p>An AI perfectly aligned with maximizing profits, manipulating public opinion, or accumulating power could do precisely what it was designed to do and still cause enormous harm. A machine that faithfully follows orders isn't necessarily a machine that's safe for humanity.</p>
+<p>The problem runs deeper. Today's AI is being developed in intensely competitive systems that reward the capture of markets, resources, and power. We shouldn't be surprised when the intelligence we build reflects the incentives of the institutions that build it.</p></div></div>
+<div class="comparison"><h3>What if we've been asking the wrong questions?</h3><table><caption class="sr-only">The conventional AI debate and the Kinship Intelligence alternative</caption>
+<thead>
+<tr>
+<th scope="col">The conventional debate</th>
+<th scope="col">The Kinship Intelligence alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accelerate or decelerate?</td>
+<td>Change the direction—and change who steers.</td>
+</tr>
+<tr>
+<td>How do we make AI obey?</td>
+<td>How do we make intelligence accountable to everyone it affects?</td>
+</tr>
+<tr>
+<td>Who will control the most powerful AI?</td>
+<td>How do we distribute intelligence, agency, and power?</td>
+</tr>
+<tr>
+<td>Will AI save us or destroy us?</td>
+<td>What future do we want to create together?</td>
+</tr>
+</tbody>
+</table></div>
+<div class="cooperation"><span id="agency" class="anchor"></span><h3>Cooperation is the central organizing principle.</h3><div class="editorial"><p>Kinship Intelligence begins from a different premise. Intelligence should help us discover where our interests meet, where our capabilities complement one another, and what we can accomplish together.</p>
+<p>People should be able to shape and steer their own intelligent agents, connect by choice, form alliances around shared missions, and govern the resources and organizations they build. Where interests conflict, intelligence should help us find resolution and repair. Where cooperation creates value, the people who contribute should share in the benefits.</p>
+<p>Consent, privacy, permissions, human oversight, accountability, and safeguards against malicious behavior remain essential. Cooperation isn't a substitute for technical safety. It is the organizing principle around which safety must be designed.</p>
+<p>The aim isn't to make people more powerful over one another. It's to make us more powerful together.</p></div></div></div></section><section id="economics" class="section economics"><div class="shell"><div class="section-heading"><p class="eyebrow"><span>03</span> CRYPTO & AGENTIC COMMERCE</p><h2>An economy <em>as big as the world.</em></h2></div>
+<figure class="wide-art"><img class="" src="/assets/artwork/constellation-commons-1024.webp" srcset="/assets/artwork/constellation-commons-640.webp 640w, /assets/artwork/constellation-commons-1024.webp 1024w, /assets/artwork/constellation-commons-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 80vw" width="1672" height="941" alt="People gather around a glowing globe beneath a tree, linked by a constellation of shared possibilities." loading="lazy" decoding="async"><figcaption>Intelligence, resources, and opportunity—held in common.</figcaption></figure>
+<div class="editorial two-col"><p>Intelligent agents can help people organize, mobilize resources, create value, and conduct business across the planet. Blockchains, smart contracts, and programmable currencies offer ways to exchange value and coordinate shared resources across institutional and geographic boundaries.</p>
+<p>But who will own the agentic economy? Who will govern it? And who will benefit?</p>
+<p>Crypto promised to decentralize economic power. Much of the industry instead became a speculative casino. Speculation isn't the purpose of these technologies; it's a distraction from their most compelling promise: giving people the ability to cooperate economically without surrendering control of the value they create.</p>
+<p>The Institute explores how distributed intelligence, member-governed organizations, transparent exchange, and accountable stewardship can support an economy in which intelligence is accessible, opportunities are shared, contributions are rewarded, and value circulates through communities.</p>
+<p>We are interested in what becomes possible when communities can pool knowledge, capabilities, and resources to meet needs, solve problems, and create meaningful livelihoods—not in how quickly an asset can appreciate in price.</p></div></div></section><section id="social-fabric" class="section"><div class="shell"><div class="split-heading"><div><p class="eyebrow"><span>04</span> SOCIAL MEDIA & COLLECTIVE ACTION</p><h2>From feeds to <em>deeds.</em></h2><div class="agency-path" aria-label="A path from connection to collective action"><span>Find common ground</span><span>Combine capabilities</span><span>Act together</span></div></div><div class="editorial"><p>The internet promised to bring humanity together. In many ways, it did. But social platforms turned our relationships into data, our attention into inventory, our identities into advertising targets, and our communities into markets.</p>
+<p>Perhaps the greatest betrayal of social media is what it failed to provide. Despite connecting billions of people, it has done remarkably little to give us the collective power to address the challenges we face.</p>
+<p>What if the purpose of a network wasn't to capture attention, but to expand agency? What if algorithms helped us discover common ground rather than exploit differences? What if we measured our connections by relationships strengthened, problems solved, opportunities created, and lives improved?</p>
+<p>We believe the next generation of networks should help people find one another, discover complementary capabilities, govern their own organizations, pool resources, and take meaningful collective action. The social fabric is not another feed. It is the relationships and shared capacities through which we make a world together.</p></div></div></div></section><section id="dimensions" class="section dimensions"><span id="eras" class="anchor"></span><div class="shell"><div class="section-heading"><p class="eyebrow"><span>05</span> REWEAVING THE SOCIAL FABRIC</p><h2>The systems that shape our lives are <em>ours to reshape.</em></h2><p>Technology, governance, economics, culture, ecology, and care are not separate problems to solve. They are interconnected dimensions of human life. Change in one can open possibilities in the others.</p></div><div class="living-system"><div class="orbit" aria-label="Six interconnected dimensions"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><path d="M 50 7 Q 50 50 87 29"/><path d="M 50 7 Q 50 50 87 71"/><path d="M 50 7 Q 50 50 50 93"/><path d="M 50 7 Q 50 50 13 71"/><path d="M 50 7 Q 50 50 13 29"/><path d="M 87 29 Q 50 50 87 71"/><path d="M 87 29 Q 50 50 50 93"/><path d="M 87 29 Q 50 50 13 71"/><path d="M 87 29 Q 50 50 13 29"/><path d="M 87 71 Q 50 50 50 93"/><path d="M 87 71 Q 50 50 13 71"/><path d="M 87 71 Q 50 50 13 29"/><path d="M 50 93 Q 50 50 13 71"/><path d="M 50 93 Q 50 50 13 29"/><path d="M 13 71 Q 50 50 13 29"/></svg><div class="orbit-center"><span>One living<br><strong>system.</strong></span></div><a class="orbit-node node-0" href="#dimension-technology" style="--x:50%;--y:7%"><span class="node-dot" aria-hidden="true"></span>Technology</a><a class="orbit-node node-1" href="#dimension-governance" style="--x:87%;--y:29%"><span class="node-dot" aria-hidden="true"></span>Governance</a><a class="orbit-node node-2" href="#dimension-economics" style="--x:87%;--y:71%"><span class="node-dot" aria-hidden="true"></span>Economics</a><a class="orbit-node node-3" href="#dimension-culture" style="--x:50%;--y:93%"><span class="node-dot" aria-hidden="true"></span>Culture</a><a class="orbit-node node-4" href="#dimension-ecology" style="--x:13%;--y:71%"><span class="node-dot" aria-hidden="true"></span>Ecology</a><a class="orbit-node node-5" href="#dimension-care" style="--x:13%;--y:29%"><span class="node-dot" aria-hidden="true"></span>Care</a></div><div class="dimensions-list"><article id="dimension-technology" class="dimension"><span class="dimension-number">01</span><div><h3>Technology</h3><p class="question">What can we make and do?</p><p>Develop tools that expand human capability, independence, and cooperation.</p></div></article><article id="dimension-governance" class="dimension"><span class="dimension-number">02</span><div><h3>Governance</h3><p class="question">How do we decide and take responsibility?</p><p>Explore accountable, participatory forms of collective decision-making.</p></div></article><article id="dimension-economics" class="dimension"><span class="dimension-number">03</span><div><h3>Economics</h3><p class="question">How do we provision and exchange?</p><p>Build ways to share opportunity, reward contribution, and steward common resources.</p></div></article><article id="dimension-culture" class="dimension"><span class="dimension-number">04</span><div><h3>Culture</h3><p class="question">How do we create and share meaning?</p><p>Support the stories, practices, languages, and relationships through which people belong.</p></div></article><article id="dimension-ecology" class="dimension"><span class="dimension-number">05</span><div><h3>Ecology</h3><p class="question">How do we renew the living world?</p><p>Put intelligence to work for the health and resilience of the ecosystems we inhabit.</p></div></article><article id="dimension-care" class="dimension"><span class="dimension-number">06</span><div><h3>Care</h3><p class="question">How do we support one another?</p><p>Develop systems that deepen connection, self-authorship, and access to the support people need.</p></div></article></div></div>
+<figure class="world-art"><img class="" src="/assets/artwork/living-world-1024.webp" srcset="/assets/artwork/living-world-640.webp 640w, /assets/artwork/living-world-1024.webp 1024w, /assets/artwork/living-world-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 80vw" width="1672" height="941" alt="A connected landscape of forests, rivers, farms, wildlife, and communities, with threads of light linking the living world." loading="lazy" decoding="async"><figcaption>Each dimension strengthens the others. None exists alone.</figcaption></figure></div></section><section id="work" class="section"><span id="pillars" class="anchor"></span><div class="shell"><div class="section-heading"><p class="eyebrow"><span>06</span> FROM PRINCIPLES TO PRACTICE</p><h2>Research. Ethics. Policy. <em>Action.</em></h2><p>The Institute brings research, ethics, policy, and field work into a continuous cycle. We study what enables people and intelligent agents to flourish together, translate those insights into principles and governance, and put them to the test in the world.</p></div>
+<div class="work-cycle"><article><span class="cycle-number">01 <span aria-hidden="true">↗</span></span><h3>Research.</h3><p>Investigate cooperation, agency, relational intelligence, and the organizational and ecological conditions that enable them.</p></article><article><span class="cycle-number">02 <span aria-hidden="true">↗</span></span><h3>Ethics.</h3><p>Develop practical standards for consent, care, accountability, privacy, and human agency in the design and deployment of intelligent systems.</p></article><article><span class="cycle-number">03 <span aria-hidden="true">↗</span></span><h3>Policy.</h3><p>Explore public policy, institutional design, and governance frameworks that distribute capabilities and protect the people and communities affected by AI.</p></article><article><span class="cycle-number">04 <span aria-hidden="true">↗</span></span><h3>Action.</h3><p>Work with communities, researchers, public institutions, and mission-driven partners to design, test, and evaluate applications where the public benefit can outweigh the commercial incentive.</p></article></div>
+<aside class="measure"><span id="hearts" class="anchor"></span><h3>How do we know we're making a difference?</h3><p>The measure of intelligence isn't simply how much it knows or how efficiently it completes a task. It's what becomes possible for the people and living systems it touches. Are people more capable, connected, self-directed, and able to shape their future? Are communities more resilient and better able to act together?</p></aside></div></section><section id="public-benefit" class="section benefit"><div class="shell"><div class="benefit-layout"><div><p class="eyebrow"><span>07</span> PUBLIC BENEFIT</p><h2>Some of the most important work will never be <em>the most profitable.</em></h2><img class="" src="/assets/artwork/living-workshop-1024.webp" srcset="/assets/artwork/living-workshop-640.webp 640w, /assets/artwork/living-workshop-1024.webp 1024w, /assets/artwork/living-workshop-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 45vw" width="1672" height="941" alt="Artisans create pottery, tend plants, and draw plans together in a lantern-lit woodland workshop." loading="lazy" decoding="async"></div><div class="editorial"><p>The Institute seeks partnerships that bring intelligent systems to challenges markets alone rarely address. Areas of interest include:</p>
+<ul>
+<li>Economic opportunity and entrepreneurship in underserved communities.</li>
+<li>Traditional Ecological Knowledge and endangered languages, led by the communities that hold them.</li>
+<li>Regenerative agriculture, watershed stewardship, ecological restoration, and local resilience.</li>
+<li>Veterans' transitions, mental health, suicide prevention, and access to care, with qualified human oversight.</li>
+<li>Access to public services, healthcare, and scientific knowledge.</li>
+</ul>
+<p>Through research partnerships, grants, philanthropic support, and field collaborations, we can pursue work whose greatest value is social, ecological, and cultural rather than commercial.</p><p class="status-note">These are areas of intended work. We are seeking partners to help shape, support, and evaluate them.</p><a class="button" href="#contact">Partner with us<span aria-hidden="true">↗</span></a></div></div></div></section><section id="cat-fawn" class="section origins"><div class="shell"><div class="origin-heading"><div><p class="eyebrow"><span>08</span> THE STORY BEHIND THE LOGO</p><h2>The Cat and the <em>Fawn.</em></h2></div><img src="/assets/logo-stacked-white.svg" width="220" height="180" alt="Kinship cat-and-fawn symbol and wordmark" loading="lazy"></div><div class="editorial two-col"><p>The CAT-FAWN mark is more than a logo. It expresses the philosophical foundation of Kinship Intelligence.</p>
+<p>The symbol comes from the work of Four Arrows, whose decades-long exploration of Indigenous worldview began with a near-death experience in Mexico's Copper Canyon and a vision of the words CAT and FAWN illuminated in lights. That experience became the CAT-FAWN Connection: a framework for understanding how CAT (Concentration Activated Transformation) and FAWN (Fear, Authority, Words, and Nature) shape how we perceive ourselves, relate to one another, and engage with the living world.</p>
+<p>For us, the Cat and the Fawn represent complementarity. Strength without domination. Courage without aggression. Independence without separation. Relationship without dependence. They remind us that the deepest transformations come not from winning power struggles, but from transcending the struggle itself.</p>
+<p>Kinship Intelligence brings these principles into the age of intelligent agents: cultivating awareness, reciprocity, agency, and care rather than extraction, manipulation, and control.</p></div>
+<figure class="film"><div class="video-frame"><iframe src="https://www.youtube.com/embed/o-VRMB0-R98" title="The Cat and the Fawn" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption><span>The Cat and the Fawn · Our philosophical origins</span><a href="https://www.youtube.com/watch?v=o-VRMB0-R98">Watch on YouTube <span aria-hidden="true">↗</span></a></figcaption></figure></div></section><section id="leadership" class="section leadership"><div class="shell"><div class="section-heading"><p class="eyebrow"><span>09</span> BOARD OF DIRECTORS</p><h2>A board built for <em>kinship intelligence.</em></h2><p>Our board brings together experience in technology, human-centered leadership, Indigenous knowledge, storytelling, finance, operations, sustainability, and public-interest deployment. Together, they guide the Institute's work in service of people, communities, and the living systems they inhabit.</p></div><div class="people"><article class="person"><img src="/assets/people/david-levine.webp" width="480" height="480" alt="David Levine" loading="lazy" decoding="async"><div class="person-content"><h3>David Levine</h3><p class="role">Chairman, Founder & President</p><details><summary>Read biography <span aria-hidden="true">＋</span></summary><p>David Levine is a technology entrepreneur, systems architect, and founder of Kiduna Club and the Kinship Intelligence Institute. His work spans agentic AI, blockchain, digital identity, cybersecurity, geospatial intelligence, renewable energy, public policy, and the design of new organizational forms for humans and intelligent agents working together.</p></details></div></article><article class="person"><img src="/assets/people/zoe-poindexter.webp" width="480" height="480" alt="Zoë Poindexter" loading="lazy" decoding="async"><div class="person-content"><h3>Zoë Poindexter</h3><p class="role">Director · Story, Media & Culture</p><details><summary>Read biography <span aria-hidden="true">＋</span></summary><p>Zoë Poindexter is a producer, director, journalist, and documentary storyteller whose work explores culture, love, justice, and social transformation. Her experience across CBS News, documentary production, Georgetown University, and independent film brings the Institute a deep capacity for narrative, public education, and human-centered media.</p></details></div></article><article class="person"><img src="/assets/people/renee-smith.webp" width="480" height="480" alt="Renée Smith" loading="lazy" decoding="async"><div class="person-content"><h3>Renée Smith</h3><p class="role">Director · Human-Centered Leadership</p><details><summary>Read biography <span aria-hidden="true">＋</span></summary><p>Renée Smith is the founder and CEO of A Human Workplace, an award-winning speaker, researcher, strategist, and leader in the movement to make work more loving and human. Her work on love-centered leadership helps organizations reduce fear, deepen belonging, and create cultures where people can flourish.</p></details></div></article><article class="person"><img src="/assets/people/rick-gage.webp" width="480" height="480" alt="Rick Gage" loading="lazy" decoding="async"><div class="person-content"><h3>Rick Gage</h3><p class="role">Director · Culture & Community</p><details><summary>Read biography <span aria-hidden="true">＋</span></summary><p>Rick Gage is a leadership coach, facilitator, and executive change agent focused on building cultures of trust, care, and community. His work helps leaders and organizations move from transactional management toward deeper forms of human connection, purpose, and collective capacity.</p></details></div></article><article class="person"><img src="/assets/people/cornelia-klose.webp" width="480" height="480" alt="Cornelia Klose" loading="lazy" decoding="async"><div class="person-content"><h3>Cornelia Klose</h3><p class="role">Director · Operations, AI & Emotional Competence</p><details><summary>Read biography <span aria-hidden="true">＋</span></summary><p>Cornelia Klose works at the intersection of operational systems, emotional competence, sustainability, and intentional AI. Her work focuses on redesigning organizations so that human capability, care, and sustainable growth are built into the way systems actually function.</p></details></div></article><article class="person"><img src="/assets/people/dylan-aubrey.webp" width="480" height="480" alt="Dylan Aubrey" loading="lazy" decoding="async"><div class="person-content"><h3>Dylan Aubrey</h3><p class="role">Director · Indigenous Knowledge, Media & Restoration</p><details><summary>Read biography <span aria-hidden="true">＋</span></summary><p>Dylan Aubrey is a Yurok storyteller, veteran, filmmaker, entrepreneur, and founder of Drum Circle News. His work amplifies Indigenous voices, reconnects communities through media and culture, and documents ecological restoration and Traditional Ecological Knowledge along the Klamath River.</p></details></div></article><article class="person"><img src="/assets/people/william-thatcher.webp" width="480" height="480" alt="William Thatcher" loading="lazy" decoding="async"><div class="person-content"><h3>William Thatcher</h3><p class="role">Director · Finance & Stewardship</p><details><summary>Read biography <span aria-hidden="true">＋</span></summary><p>William Thatcher is founder and president of Thatcher Wealth Management, where he helps people design long-term financial plans rooted in stability, stewardship, and care. His background in financial planning, entrepreneurship, retirement strategy, and charitable giving supports the Institute's work in sustainable funding and responsible growth.</p></details></div></article></div></div></section><section id="practice" class="section practice"><div class="shell split-heading"><div><p class="eyebrow"><span>10</span> PARTNERS IN THE WORK</p><h2>Ideas are only as powerful as <em>what we do with them.</em></h2></div><div class="editorial"><p>The Institute is part of a broader effort to develop and put Kinship Intelligence into practice. <a href="https://www.kiduna.app/">Kiduna</a> is developing technology for people and intelligent agents to organize, cooperate, and act together. <a href="https://kinship.systems/">Kinship Systems</a> helps organizations explore and implement agentic systems in their own environments.</p>
+<p>Our role is distinct: research, education, ethical inquiry, public-interest innovation, and partnerships that extend the benefits of intelligence to people and places commercial markets may overlook.</p><p class="small-links"><a href="https://www.kiduna.app/">Explore Kiduna <span aria-hidden="true">↗</span></a><a href="https://kinship.systems/">Kinship Systems <span aria-hidden="true">↗</span></a></p></div></div></section><section id="contact" class="section partnership">
+  <div class="shell">
+    <div class="split-heading">
+      <div><p class="eyebrow"><span>11</span> The power of partnership</p><h2>Let's make <em>good things happen.</em></h2></div>
+      <div class="editorial">
+        <p>Some of the most important work in the world will never be the most profitable. And some of the people with the most extraordinary ideas lack the institutional resources, funding, technology, or relationships to bring them into being.</p>
+        <p class="partnership-bridge">That's where we can help.</p>
+        <p>The Kinship Intelligence Institute partners with individuals, businesses, nonprofits, researchers, and communities working to create a more just, regenerative, and flourishing world.</p>
+        <p>Whether you're developing a new initiative, seeking grant funding, building a coalition, or bringing an established project to a new level, we'd love to explore what we can accomplish together.</p>
+        <p>You don't need to be a nonprofit to work with us. And if you already have a nonprofit, there are many ways we can collaborate.</p>
       </div>
-      <div class="card utopia">
-        <span class="tag">The other</span>
-        <p class="big">The first real opportunity in ten thousand years to expand human agency at civilization scale.</p>
-        <p>Agents that know you and work for you. Software that understands rather than manipulates. Institutions that amplify rather than extract. An economy that sustains people instead of capturing them. A culture that rewards depth instead of addiction.</p>
+    </div>
+    <div class="partnership-paths">
+      <h3>How we can work together</h3>
+      <div class="partnership-options">
+        <article><span aria-hidden="true">01</span><div><h4>Fiscal Sponsorship</h4><p>For eligible charitable projects aligned with our mission, we can explore providing the nonprofit infrastructure necessary to pursue grants, receive charitable contributions, and put resources to work.</p></div></article>
+        <article><span aria-hidden="true">02</span><div><h4>Funding &amp; Grant Partnerships</h4><p>Work with us to identify funding opportunities, develop proposals, assemble partnerships, and pursue grant applications together.</p></div></article>
+        <article><span aria-hidden="true">03</span><div><h4>Research &amp; Development</h4><p>Collaborate on research, ethical frameworks, new technologies, institutional models, and practical applications of Kinship Intelligence.</p></div></article>
+        <article><span aria-hidden="true">04</span><div><h4>Technology &amp; Implementation</h4><p>Explore how intelligent agents, decentralized infrastructure, and new forms of collective organization can advance your work and extend your impact.</p></div></article>
+        <article><span aria-hidden="true">05</span><div><h4>Strategic Partnerships</h4><p>Bring together complementary capabilities, communities, knowledge, and resources to undertake initiatives that none of us could accomplish alone.</p></div></article>
       </div>
     </div>
   </div>
 </section>
-
-<!-- AGENCY -->
-<section class="section" id="agency">
-  <div class="wrap">
-    <p class="kicker">The art of agency</p>
-    <h2 class="title">Agency has been <em class="kin-emph">flattened.</em></h2>
-    <div class="body-col">
-      <p>Agency is the capacity to sense, choose, and act in the world. It is the defining quality of every living organism, every human life, every healthy community, and every thriving culture.</p>
-      <p>Artificial intelligence is the first technology in centuries with the potential to expand agency itself. Yet most of the conversation has focused elsewhere: on replacing jobs, automating tasks, optimizing clicks, generating content, reducing costs, or the risks of misuse. Far less attention has been given to an even more significant question: what new forms of human, organizational, and ecological agency become possible when intelligence can be shared, extended, and coordinated?</p>
-      <p>For generations our technologies have been designed primarily to increase the scale and efficiency of institutions. Human agency was often compressed in the process. Platforms amplified reach while weakening relationships. Recommendation engines optimized attention while narrowing possibility. Convenience replaced competence. Ownership gave way to dependence. We gained unprecedented connectivity while gradually surrendering control over our audiences, our data, our choices, and, increasingly, our sense of what is worth choosing at all.</p>
-      <p>Every living system depends on agency. A cell senses and responds. A person perceives, decides, and acts. A forest routes nutrients, information, and warning signals through living mycelial networks to exactly where they are needed, allowing the whole ecosystem to adapt as conditions change. Agency is what allows life to flourish. When it is flattened, resilience fades. Diversity shrinks. Intelligence becomes brittle.</p>
-      <p>The work of the Kinship Intelligence Institute is to understand, protect, and expand agency in all its forms: in individuals, in the organizations they build together, and in the living systems that make all other forms of flourishing possible.</p>
-      <p>We believe the measure of artificial intelligence is super simple. <strong>After an encounter, are people more capable, more connected, more conscious, more sovereign, and more able to shape their own future than they were before?</strong></p>
-    </div>
-    <div class="scale">
-      <span class="chip">Cell</span><span class="arr">&rarr;</span>
-      <span class="chip">Person</span><span class="arr">&rarr;</span>
-      <span class="chip">Community</span><span class="arr">&rarr;</span>
-      <span class="chip">Organization</span><span class="arr">&rarr;</span>
-      <span class="chip">Ecosystem</span><span class="arr">&rarr;</span>
-      <span class="chip">Biosphere</span>
-      <span class="note">Agency belongs at every scale. The Institute's work runs the whole length of it.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ALIGNMENT -->
-<section class="section" id="alignment">
-  <div class="wrap">
-    <p class="kicker">The real alignment challenge</p>
-    <h2 class="title">Aligned to <em class="kin-emph">whom?</em></h2>
-    <div class="body-col">
-      <p>The frontier labs largely frame alignment as a technical problem to be solved at the center: train the model, test the model, align the model with humanity. Alignment is treated as obedience. Build an agent that faithfully follows human instructions, and the problem is solved.</p>
-      <p>But humanity is not a coherent quality.</p>
-      <p>Every person carries different values, experiences, loyalties, blind spots, aspirations, and responsibilities. The same intelligence can be applied to heal or exploit, liberate or dominate, uplift or oppress, depending on whose purposes it serves. There is no universal human perspective waiting to be encoded, because there is no generic human.</p>
-      <p>A perfectly obedient agent in the hands of an uncaring person, corporation, or government simply scales whatever pattern already exists, including the harmful ones. Intelligence without care is mindless acceleration.</p>
-      <p><strong>The challenge isn't making agents obedient. It's building intelligent agents that care.</strong></p>
-      <p>Kinship begins from the premise that care cannot stop with the operator issuing the prompt. It has to extend to every person, every community, and every living system touched by the actions of an intelligent agent. Alignment is not simply between a human and a machine. It is a relationship that stretches outward through families, organizations, societies, and ecosystems.</p>
-      <p>That changes the very nature of alignment, which can't be imposed from a frontier lab, an enterprise, or a government. It has to be cultivated by the people who live inside and among these systems every day.</p>
-      <p>The real work isn't aligning the machines, it's aligning ourselves by investigating our beliefs, clarifying our purpose, and becoming more coherent in our relationships with one another and with the living world that sustains us.</p>
-      <p>AI gives us, for the first time, a technology that can help us become more aligned, with ourselves, with one another, and with the living systems we inhabit, by building agents that help us become more self-aware, more connected, more thoughtful, more capable of cooperation, and more responsive to our environments.</p>
-      <p>The deepest alignment problem was never aligning machines to humanity. It was aligning humanity with itself, and with the living world that makes every human life possible.</p>
-      <p>Intelligent agents may become the first technology capable of helping us do both.</p>
-    </div>
-  </div>
-</section>
-
-<!-- HEARTS -->
-<section class="section" id="hearts">
-  <div class="wrap">
-    <p class="kicker">How our work is measured</p>
-    <h2 class="title">Six relational signals. <em class="kin-emph">One living field.</em></h2>
-    <div class="body-col" style="margin-bottom:30px;">
-      <p><strong>Agency and alignment cannot improve unless they can be observed.</strong></p>
-      <p>The Kinship Intelligence Institute studies the relationships between people, organizations, ecosystems, and intelligent agents through a measurement framework called HEARTS. Rather than evaluating isolated individuals, groups of people, intelligent agents, or AI models, HEARTS measures the dynamics that emerge among them.</p>
-      <p>Six continuously varying signals describe the state of those relationships. Each runs from &minus;100 to +100, with 0 serving as a point of balance: attunement without self-erasure, agency without domination, adaptability without instability.</p>
-      <p>The center is not always the goal. An educator may intentionally amplify curiosity. A game may reward competition. A simulation may explore conflict. A research study may deliberately shift the field toward one pole or another. What matters is not enforcing neutrality, it is making those choices conscious.</p>
-      <p>The framework is observed by Sentinels: intelligent agents that continuously monitor the relational field and gently modulate it. They don't police behavior or enforce ideology. They detect emerging patterns, surface them to the people involved, and, when invited, offer small interventions to humans and agents alike that support coherence, repair, and mutual respect.</p>
-      <p>At the far edges, subtle guidance gives way to clear boundaries. Coercion is interrupted. Harmful dynamics are surfaced. Crisis brings human support.</p>
-      <p><strong>The goal is not compliance.</strong> It is a clean relational field where people and intelligent agents can think clearly, relate honestly, cooperate freely, and cultivate alignment rather than drift toward manipulation, coercion, or chaos.</p>
-    </div>
-    <div class="hearts">
-      <div class="signal">
-        <div class="head"><div class="ltr">H</div><h4>Harmony</h4><p class="of">The signal of attunement</p></div>
-        <div class="desc"><p>The capacity to sense, resonate, and relate. At its center, people feel seen, heard, and understood. Too little harmony fragments into alienation and chronic conflict. Too much dissolves into people-pleasing, conformity, and the loss of authentic voice.</p></div>
-      </div>
-      <div class="signal">
-        <div class="head"><div class="ltr">E</div><h4>Empowerment</h4><p class="of">The signal of agency</p></div>
-        <div class="desc"><p>The capacity to choose, initiate, and follow through. At its center lives self-authorship: clean yeses, clean nos, and genuine consent. Too little becomes helplessness and dependency. Too much becomes domination, coercion, and the erosion of others' agency.</p></div>
-      </div>
-      <div class="signal">
-        <div class="head"><div class="ltr">A</div><h4>Artistry</h4><p class="of">The signal of adaptability</p></div>
-        <div class="desc"><p>The capacity to learn, experiment, and transform without losing identity. Too little calcifies into rigidity and stagnation. Too much becomes endless reinvention, novelty seeking, and identity drift.</p></div>
-      </div>
-      <div class="signal">
-        <div class="head"><div class="ltr">R</div><h4>Reason</h4><p class="of">The signal of purpose</p></div>
-        <div class="desc"><p>The capacity to make meaning and choose direction. At its center, purpose is clear without becoming brittle. Too little drifts into confusion and aimlessness. Too much hardens into certainty, dogma, and ideological capture.</p></div>
-      </div>
-      <div class="signal">
-        <div class="head"><div class="ltr">T</div><h4>Trust</h4><p class="of">The signal of safety</p></div>
-        <div class="desc"><p>The capacity to remain grounded under uncertainty. At its center, people are open without becoming vulnerable to manipulation. Too little collapses into fear and hypervigilance. Too much becomes na&iuml;vet&eacute;, recklessness, and misplaced confidence.</p></div>
-      </div>
-      <div class="signal">
-        <div class="head"><div class="ltr">S</div><h4>Symmetry</h4><p class="of">The signal of complementarity</p></div>
-        <div class="desc">
-          <p>The capacity to integrate rather than divide. At its center, apparent opposites become complements rather than enemies. Reflection informs action, and action deepens reflection. Intuition and reason, listening and leadership, the receptive and the generative, the lunar and the solar all become partners in a larger whole. The need to choose sides gives way to the ability to hold complexity, paradox, and multiple perspectives without losing clarity or conviction.</p>
-          <p>Too little symmetry fractures experience into binaries: us and them, right and wrong, winning and losing, self and other. Identity hardens around opposition, and every difference becomes a struggle for dominance.</p>
-          <p>Healthy symmetry steps out of the power struggle altogether. It recognizes that many of life's deepest tensions are not problems to eliminate but polarities to navigate. Integration replaces polarization. Complementarity replaces conflict. Consciousness becomes spacious enough to hold complexity without collapsing into certainty.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ERAS -->
-<section class="section" id="eras">
-  <div class="wrap">
-    <p class="kicker">Related. Institutional. Agentic.</p>
-    <h2 class="title">Three phases of <em class="kin-emph">humanity.</em></h2>
-    <p class="lede narrow" style="margin-bottom:34px;">The architecture of society is not a law of nature. It is something humans have invented, reinvented, and refined over time. We have lived through two great organizational ages so far, and a third is beginning. For the first time in ten thousand years, anyone can help shape what comes next.</p>
-    <div class="eras">
-      <div class="era">
-        <span class="badge">The original form</span>
-        <h3>The Kinship Era</h3>
-        <p class="sub">Given to us.</p>
-        <p>For all but the last fraction of human history, we lived in relatedness. Small bands, face to face, woven into the living world. Care was structural. Everyone knew who they were accountable to, and reciprocity was immediate.</p>
-      </div>
-      <div class="era">
-        <span class="badge">The age of institutions</span>
-        <h3>The Institutional Era</h3>
-        <p class="sub">Imposed on us.</p>
-        <p>Agriculture, surplus, borders, ledgers, standing armies. The universe became rational, and humans separated themselves from nature. Coordination came to mean hierarchy. Extraction scaled. Dogma calcified.</p>
-      </div>
-      <div class="era future">
-        <span class="badge">The frontiers of culture</span>
-        <h3>The Agentic Era</h3>
-        <p class="sub">This one we design.</p>
-        <p>Organizations designed as living systems: adaptive, decentralized, and entangled. Coordinated by people and intelligent agents working together as one. Hierarchy gives way to networks that sense, adapt, and respond. The frontier, this time, is culture itself.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PILLARS -->
-<section class="section" id="pillars">
-  <div class="wrap">
-    <p class="kicker">How the Institute creates change</p>
-    <h2 class="title">Four pillars. <em class="kin-emph">One living system.</em></h2>
-    <p class="lede narrow" style="margin-bottom:30px;">Research discovers. Ethics guides. Policy scales. Action tests. Each strengthens the others, creating a continuous cycle where ideas are challenged in the real world, evidence informs policy, ethics shapes deployment, and new questions return to research.</p>
-    <div class="pillar-grid">
-      <article class="pillar">
-        <div class="cover cover-policy"></div>
-        <div class="body">
-          <h3>Policy</h3>
-          <p>Transforming research into public policy, governance, and institutional design that helps societies navigate the age of intelligent agents.</p>
-        </div>
-      </article>
-      <article class="pillar">
-        <div class="cover cover-ethics"></div>
-        <div class="body">
-          <h3>Ethics</h3>
-          <p>Defining measurable standards for care, agency, alignment, and accountability, and holding ourselves to them.</p>
-        </div>
-      </article>
-      <article class="pillar">
-        <div class="cover cover-research"></div>
-        <div class="body">
-          <h3>Research</h3>
-          <p>Studying intelligence, relationships, organizations, and ecosystems to understand what enables humans, organizations, ecosystems, and intelligent agents to flourish together.</p>
-        </div>
-      </article>
-      <article class="pillar">
-        <div class="cover cover-action"></div>
-        <div class="body">
-          <h3>Action</h3>
-          <p>Building, deploying, and evaluating intelligent systems in the real world, especially where markets alone fail to create equitable outcomes.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- CAT-FAWN + ECOSYSTEM -->
-<section class="section tight" id="cat-fawn">
-  <div class="wrap">
-    <p class="kicker">The story behind the logo</p>
-    <h2 class="title">The Cat and <em class="kin-emph">the Fawn.</em></h2>
-    <div class="vid">
-      <iframe src="https://www.youtube.com/embed/o-VRMB0-R98" title="The Cat and the Fawn" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
-    <div class="body-col">
-      <p>The CAT-FAWN mark is more than a logo. It is the philosophical foundation of Kinship Intelligence.</p>
-      <p>The symbol comes from the work of Four Arrows, whose decades-long exploration of Indigenous worldview began with a near-death experience in Mexico's Copper Canyon and a vision of the words CAT and FAWN illuminated in lights. That experience became the CAT-FAWN Connection: a framework for understanding how CAT (Concentration Activated Transformation) and FAWN (Fear, Authority, Words, and Nature) shape the way we perceive ourselves, relate to one another, and engage with the living world.</p>
-      <p>For us, the Cat and the Fawn represent complementarity. Strength without domination. Courage without aggression. Independence without separation. Relationship without dependence. They remind us that the deepest transformations come not from winning power struggles, but from transcending the struggle itself.</p>
-      <p>Kinship Intelligence brings those principles into the age of intelligent agents, creating technologies that cultivate awareness, reciprocity, agency, and care rather than extraction, manipulation, and control.</p>
-    </div>
-    <div class="split" style="margin-top:34px;">
-      <div class="panel">
-        <span class="plabel">From research to infrastructure</span>
-        <h3>Kiduna Club</h3>
-        <p>Kiduna Club is the commercial steward of Kinship Intelligence and the intellectual property developed alongside the Institute.</p>
-        <p>It transforms the Institute's research into software, protocols, and infrastructure for the emerging agentic economy, including the Kinship orchestration layer, the HEARTS Sentinel, DUNAs, identity and governance systems, and the tools that allow humans and intelligent agents to work together as one.</p>
-        <p>Revenue generated through Kiduna Club helps sustain the Institute's long-term research, education, and mission-driven work.</p>
-        <a class="visit" href="https://kiduna.club" target="_blank" rel="noopener">Visit Kiduna Club &rarr;</a>
-      </div>
-      <div class="panel">
-        <span class="plabel">From research to practice</span>
-        <h3>Kinship Systems</h3>
-        <p>Kinship Systems brings the Institute's work into the field.</p>
-        <p>As a consultancy, systems integrator, and implementation partner, it helps governments, enterprises, nonprofits, entrepreneurs, communities, and small businesses design, develop, and deploy agentic systems rooted in the principles of Kinship Intelligence.</p>
-        <p>Whether developing custom intelligent agents, organizational architectures, governance frameworks, or complete technology stacks, Kinship Systems translates research into practical, measurable impact.</p>
-        <a class="visit" href="https://kinship.systems" target="_blank" rel="noopener">Visit Kinship Systems &rarr;</a>
-      </div>
-    </div>
-    <div class="callout">
-      <h3>Mission-driven, powered by partnership</h3>
-      <p>Some of the most important applications of intelligent agents will never be the most profitable.</p>
-      <p>The Kinship Intelligence Institute works alongside Kiduna Club and Kinship Systems to pursue research and deploy technologies whose greatest value is social, ecological, and cultural rather than commercial. Through fiscal sponsorship, charitable giving, institutional partnerships, and grant funding, donors make it possible to undertake work that market incentives alone rarely sustain.</p>
-      <p>That includes expanding entrepreneurship and economic opportunity in underserved communities; preserving Traditional Ecological Knowledge (TEK) and endangered languages; building decision-support systems for regenerative agriculture and watershed stewardship; helping veterans navigate the transition to civilian life; advancing suicide prevention and mental health; improving access to healthcare and the fruits of scientific research; strengthening community resilience in the face of climate change; and equipping local communities to protect the ecosystems they call home, from forests and rivers to fertile valleys threatened by extractive development and large-scale data center expansion.</p>
-      <p>Every grant, sponsorship, and tax-deductible contribution expands the reach of this work, allowing research, technology, philanthropy, and community partnerships to reinforce one another in service of a more intelligent, resilient, and caring world.</p>
-    </div>
-  </div>
-</section>
-
-<!-- LEADERSHIP -->
-<section class="section tight" id="leadership">
-  <div class="wrap">
-    <p class="kicker">Leadership</p>
-    <h2 class="title">A board built for <em class="kin-emph">kinship intelligence.</em></h2>
-    <p class="lede narrow" style="margin-bottom:30px;">The Kinship Intelligence Institute is guided by leaders working across technology, human-centered culture, Indigenous knowledge, storytelling, finance, operations, sustainability, and public-interest deployment. Together, they bring the practical judgment, lived experience, and relational intelligence needed to help intelligent agents serve people, communities, and the living systems they inhabit.</p>
-    <div class="people">
-      <div class="person">
-        <img class="photo" src="assets/people/david-levine.png" alt="David Levine">
-        <div class="pmeta">
-          <div class="name">David Levine</div>
-          <div class="role">Chairman, Founder &amp; President</div>
-          <p>David Levine is a technology entrepreneur, systems architect, and founder of Kiduna Club and the Kinship Intelligence Institute. His work spans agentic AI, blockchain, digital identity, cybersecurity, geospatial intelligence, renewable energy, public policy, and the design of new organizational forms for humans and intelligent agents working together.</p>
-        </div>
-      </div>
-      <div class="person">
-        <img class="photo" src="assets/people/zoe-poindexter.jpg" alt="Zo&euml; Poindexter">
-        <div class="pmeta">
-          <div class="name">Zo&euml; Poindexter</div>
-          <div class="role">Director &middot; Story, Media &amp; Culture</div>
-          <p>Zo&euml; Poindexter is a producer, director, journalist, and documentary storyteller whose work explores culture, love, justice, and social transformation. Her experience across CBS News, documentary production, Georgetown University, and independent film brings the Institute a deep capacity for narrative, public education, and human-centered media.</p>
-        </div>
-      </div>
-      <div class="person">
-        <img class="photo" src="assets/people/renee-smith.jpg" alt="Ren&eacute;e Smith">
-        <div class="pmeta">
-          <div class="name">Ren&eacute;e Smith</div>
-          <div class="role">Director &middot; Human-Centered Leadership</div>
-          <p>Ren&eacute;e Smith is the founder and CEO of A Human Workplace, an award-winning speaker, researcher, strategist, and leader in the movement to make work more loving and human. Her work on love-centered leadership helps organizations reduce fear, deepen belonging, and create cultures where people can flourish.</p>
-        </div>
-      </div>
-      <div class="person">
-        <img class="photo" src="assets/people/rick-gage.jpg" alt="Rick Gage">
-        <div class="pmeta">
-          <div class="name">Rick Gage</div>
-          <div class="role">Director &middot; Culture &amp; Community</div>
-          <p>Rick Gage is a leadership coach, facilitator, and executive change agent focused on building cultures of trust, care, and community. His work helps leaders and organizations move from transactional management toward deeper forms of human connection, purpose, and collective capacity.</p>
-        </div>
-      </div>
-      <div class="person">
-        <img class="photo" src="assets/people/cornelia-klose.png" alt="Cornelia Klose">
-        <div class="pmeta">
-          <div class="name">Cornelia Klose</div>
-          <div class="role">Director &middot; Operations, AI &amp; Emotional Competence</div>
-          <p>Cornelia Klose works at the intersection of operational systems, emotional competence, sustainability, and intentional AI. Her work focuses on redesigning organizations so that human capability, care, and sustainable growth are built into the way systems actually function.</p>
-        </div>
-      </div>
-      <div class="person">
-        <img class="photo" src="assets/people/dylan-aubrey.jpg" alt="Dylan Aubrey">
-        <div class="pmeta">
-          <div class="name">Dylan Aubrey</div>
-          <div class="role">Director &middot; Indigenous Knowledge, Media &amp; Restoration</div>
-          <p>Dylan Aubrey is a Yurok storyteller, veteran, filmmaker, entrepreneur, and founder of Drum Circle News. His work amplifies Indigenous voices, reconnects communities through media and culture, and documents ecological restoration and Traditional Ecological Knowledge along the Klamath River.</p>
-        </div>
-      </div>
-      <div class="person">
-        <img class="photo" src="assets/people/william-thatcher.jpg" alt="William Thatcher">
-        <div class="pmeta">
-          <div class="name">William Thatcher</div>
-          <div class="role">Director &middot; Finance &amp; Stewardship</div>
-          <p>William Thatcher is founder and president of Thatcher Wealth Management, where he helps people design long-term financial plans rooted in stability, stewardship, and care. His background in financial planning, entrepreneurship, retirement strategy, and charitable giving supports the Institute's work in sustainable funding and responsible growth.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="cta">
-      <h2>Put your good where it does <em class="kin-emph">the most.</em></h2>
-      <p>The Institute works with funders, researchers, governments, companies, communities, and field partners to deploy intelligent agents where they can create real social, ecological, and cultural value. Bring us a project, a place, a problem, or a partnership, and let's explore what's possible together.</p>
-      <div class="form-success" data-fs-success></div>
-      <form class="cform" id="contact-form" action="https://formspree.io/f/mojowdve" method="POST">
-        <div class="row">
-          <div class="field">
-            <label for="cf-name">Name</label>
-            <input id="cf-name" type="text" name="name" autocomplete="name" data-fs-field>
-            <span class="err" data-fs-error="name"></span>
-          </div>
-          <div class="field">
-            <label for="cf-email">Email</label>
-            <input id="cf-email" type="email" name="email" autocomplete="email" required data-fs-field>
-            <span class="err" data-fs-error="email"></span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="cf-org">Organization <span style="text-transform:none;font-weight:400;color:var(--fg-dim);">(optional)</span></label>
-          <input id="cf-org" type="text" name="organization" autocomplete="organization" data-fs-field>
-        </div>
-        <div class="field">
-          <label for="cf-message">What you'd like to explore</label>
-          <textarea id="cf-message" name="message" placeholder="A project, a place, a problem, or a partnership." required data-fs-field></textarea>
-          <span class="err" data-fs-error="message"></span>
-        </div>
-        <div class="err" data-fs-error></div>
-        <button class="btn btn-primary" type="submit" data-fs-submit-btn>Work with us &rarr;</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap foot">
+<section id="partnership-inquiry" class="section inquiry">
+  <div class="shell inquiry-layout">
+    <div class="inquiry-intro"><p class="eyebrow">Bring something good into the world</p><h2>Tell us what you're <em>working on.</em></h2><p>You don't need a finished proposal, a formal organization, or all the answers. Tell us what you're hoping to accomplish, what you've done so far, and where a partnership might make a difference.</p><p class="contact-alternative">Prefer to start with an email?<br><a href="mailto:david@kiduna.ai">david@kiduna.ai</a></p><a class="text-link" href="#contact-form">Begin your inquiry <span aria-hidden="true">↓</span></a></div>
     <div>
-      <img src="assets/logo-linear-skyblue.svg" alt="Kinship Intelligence Institute">
-      <p class="meta">&copy; Kinship Intelligence Institute&trade; 2026. All rights reserved.<br>An independent 501(c)(3) nonprofit public charity.</p>
+      <form id="contact-form" action="/api/partnership" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="submission_id" value="">
+        <p class="form-welcome">A little about you. A little about your idea.<br><span>Only your name, email, and project description are required.</span></p>
+        <fieldset class="form-section"><legend><span>01</span> Let's get acquainted.</legend>
+          <div class="form-row"><div class="field"><label for="cf-name">Your name <span>(required)</span></label><input id="cf-name" name="name" autocomplete="name" required maxlength="200"></div><div class="field"><label for="cf-email">Email address <span>(required)</span></label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254"></div></div>
+          <div class="field"><label for="cf-org">Organization or project name <span>(optional)</span></label><input id="cf-org" name="organization_or_project" autocomplete="organization" maxlength="250"></div>
+          <div class="field"><label for="cf-url">Website or project URL <span>(optional)</span></label><input id="cf-url" name="project_url" type="url" inputmode="url" placeholder="https://" maxlength="2000"></div>
+          <div class="field"><label for="cf-location">Where are you based? <span>(optional)</span></label><input id="cf-location" name="location" placeholder="City, state or region, and country" maxlength="300"></div>
+          <div class="field"><label for="cf-type">What best describes you? <span>(optional)</span></label><select id="cf-type" name="applicant_type"><option value="">Select one</option><option>Individual</option><option>Emerging project or informal group</option><option>For-profit business</option><option>Nonprofit with 501(c)(3) status</option><option>Other nonprofit or charitable organization</option><option>Academic or research institution</option><option>Government or public institution</option><option>Coalition or community organization</option><option>Other</option></select></div>
+        </fieldset>
+        <fieldset class="form-section"><legend><span>02</span> What do you want to make possible?</legend>
+          <div class="field"><label for="cf-message">What are you working on? <span>(required)</span></label><p class="field-hint" id="project-hint">Tell us about your project, your mission, the people or places it serves, and what you hope to accomplish.</p><textarea id="cf-message" name="message" rows="6" required maxlength="15000" aria-describedby="project-hint" placeholder="Start with what matters to you."></textarea></div>
+          <fieldset class="choice-group"><legend>What areas does your work touch? <span>Select all that apply.</span></legend><div class="choice-grid dimensions-choices">
+            <label><input type="checkbox" name="dimensions[]" value="Technology">Technology</label><label><input type="checkbox" name="dimensions[]" value="Governance">Governance</label><label><input type="checkbox" name="dimensions[]" value="Economics">Economics</label><label><input type="checkbox" name="dimensions[]" value="Culture">Culture</label><label><input type="checkbox" name="dimensions[]" value="Ecology">Ecology</label><label><input type="checkbox" name="dimensions[]" value="Care">Care</label>
+          </div></fieldset>
+          <div class="field"><label for="cf-stage">Where are you in the process? <span>(optional)</span></label><select id="cf-stage" name="project_stage"><option value="">Select a stage</option><option>Exploring an idea</option><option>Developing a project</option><option>Seeking initial funding</option><option>Preparing a funding application</option><option>Already operating</option><option>Expanding an established initiative</option></select></div>
+        </fieldset>
+        <fieldset class="form-section"><legend><span>03</span> What could we do together?</legend>
+          <fieldset class="choice-group"><legend>How would you like to partner with us? <span>Select all that apply.</span></legend><div class="choice-grid">
+            <label><input type="checkbox" id="cf-sponsorship" name="partnership_interests[]" value="Fiscal sponsorship" aria-controls="sponsorship-details">Fiscal sponsorship</label><label><input type="checkbox" name="partnership_interests[]" value="Joint grant applications">Joint grant applications</label><label><input type="checkbox" name="partnership_interests[]" value="Philanthropic funding and fundraising">Philanthropic funding and fundraising</label><label><input type="checkbox" name="partnership_interests[]" value="Research and development">Research and development</label><label><input type="checkbox" name="partnership_interests[]" value="Technology and intelligent agents">Technology and intelligent agents</label><label><input type="checkbox" name="partnership_interests[]" value="Project implementation">Project implementation</label><label><input type="checkbox" name="partnership_interests[]" value="Community and coalition building">Community and coalition building</label><label><input type="checkbox" name="partnership_interests[]" value="Strategic partnership">Strategic partnership</label><label><input type="checkbox" name="partnership_interests[]" value="Something else">Something else</label><label><input type="checkbox" name="partnership_interests[]" value="I'm not sure yet — let's explore">I'm not sure yet — let's explore</label>
+          </div></fieldset>
+          <div id="sponsorship-details" class="conditional-fields"><p class="conditional-intro">Exploring fiscal sponsorship? Share what you know so far. These details are optional.</p><div class="field"><label for="cf-purpose">Your project's charitable purpose</label><textarea id="cf-purpose" name="charitable_purpose" rows="3" maxlength="5000" placeholder="Who would benefit, and how?"></textarea></div><div class="field"><label for="cf-legal">Current organizational status</label><input id="cf-legal" name="organizational_status" maxlength="1000" placeholder="For example, informal group, company, or existing nonprofit"></div><div class="field"><label for="cf-funding">Anticipated funding needs</label><input id="cf-funding" name="anticipated_funding" maxlength="1000" placeholder="A rough amount, currency, and timeframe, if you know"></div></div>
+          <div class="field"><label for="cf-specific-grant">Are you pursuing a specific funding opportunity? <span>(optional)</span></label><select id="cf-specific-grant" name="specific_funding_opportunity" aria-controls="grant-details"><option value="">Select one</option><option value="Yes">Yes</option><option value="Not yet">Not yet</option><option value="I'm not sure">I'm not sure</option></select></div>
+          <div id="grant-details" class="conditional-fields"><p class="conditional-intro">Tell us about the opportunity. An approximate deadline is fine.</p><div class="field"><label for="cf-grant-name">Grant or funding program <span>(optional)</span></label><input id="cf-grant-name" name="funding_program" maxlength="500"></div><div class="field"><label for="cf-grant-link">Funding opportunity link <span>(optional)</span></label><input id="cf-grant-link" name="funding_url" type="url" inputmode="url" placeholder="https://" maxlength="2000"></div><div class="field"><label for="cf-deadline">Application deadline <span>(optional)</span></label><input id="cf-deadline" name="application_deadline" type="date"></div><div class="field"><label for="cf-grant-notes">Anything else about the opportunity? <span>(optional)</span></label><textarea id="cf-grant-notes" name="funding_details" rows="3" maxlength="5000" placeholder="Requirements, deadlines, or anything we should know."></textarea></div></div>
+          <div class="field"><label for="cf-success">What would make this partnership successful? <span>(optional)</span></label><p class="field-hint" id="success-hint">Tell us what you need, what you bring to the partnership, and what we might accomplish together.</p><textarea id="cf-success" name="partnership_success" rows="4" maxlength="10000" aria-describedby="success-hint"></textarea></div>
+          <div class="field"><label for="cf-materials">Supporting materials <span>(optional)</span></label><p class="field-hint" id="materials-hint">A project overview, proposal, presentation, grant opportunity, or other relevant materials. Up to 3 files totaling 3 MB. PDF, Word, PowerPoint, plain text, JPG, or PNG. For larger materials, share a link below.</p><input id="cf-materials" name="attachment" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png" aria-describedby="materials-hint file-error"><p id="file-error" class="field-error" role="alert"></p></div>
+          <div class="field"><label for="cf-materials-link">Or share a link to your materials <span>(optional)</span></label><input id="cf-materials-link" name="supporting_materials_url" type="url" inputmode="url" placeholder="https://" maxlength="2000"></div>
+        </fieldset>
+        <div class="honeypot" aria-hidden="true"><label for="cf-gotcha">Leave this field empty</label><input id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div><input type="hidden" name="_subject" value="Kinship Intelligence Institute — partnership inquiry">
+        <p class="form-notice">We save your inquiry and supporting materials privately and forward them to the Institute at david@kiduna.ai for review and follow-up. Please don’t include sensitive personal information. <a href="/privacy.html">How we handle your information</a>.</p>
+        <button class="button" type="submit">Explore a partnership <span aria-hidden="true">↗</span></button>
+        <p class="form-notice partnership-terms">Partnership inquiries are exploratory. Fiscal sponsorship, funding arrangements, and joint applications are subject to mission alignment, eligibility, due diligence, and mutual agreement.</p>
+        <p id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+      <div id="partnership-confirmation" class="confirmation" hidden tabindex="-1"><p class="eyebrow">Good things begin together</p><h2>We're glad you <em>found us.</em></h2><p>Thank you for sharing your work with the Kinship Intelligence Institute. We'll review your submission and be in touch about how we might work together.</p><a href="#top" class="button secondary">Back to the beginning <span aria-hidden="true">↑</span></a></div>
     </div>
   </div>
-</footer>
-
-<script>
-  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-  formspree('initForm', { formElement: '#contact-form', formId: 'mojowdve' });
-</script>
-<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
-
-</body>
-</html>
+</section>
+</main><footer class="site-footer"><div class="shell"><div class="footer-main"><a class="brand" href="#top"><img src="/assets/logo-linear-skyblue.svg" width="190" height="43" alt="Kinship"><span>Intelligence Institute</span></a><p>Planetary purpose.<br>Individual agency.<br>Collective power.</p><div class="footer-invitation"><a href="#contact" class="button">Partner with us <span aria-hidden="true">↗</span></a><a href="#top" class="back-top">Back to the beginning <span aria-hidden="true">↑</span></a></div></div><div class="footer-bottom"><p>© <span data-year>2026</span> Kinship Intelligence Institute™</p><p>An independent nonprofit working for public benefit. <a href="/privacy.html">Privacy</a></p></div></div></footer></body></html>

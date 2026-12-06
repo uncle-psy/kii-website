@@ -1,79 +1,139 @@
-/* ==========================================================================
-   Kinship Design System — Colors + Type
-   Source of truth: Kinship Corporate ID Document v1.0 + kinship-exchange codebase.
-   Goudy Heavyface (display) + Avenir (body). Navy-deep backgrounds, orange
-   primary action, sky-blue accents. Dark-UI native.
-   ========================================================================== */
-
-/* ---- Fonts -------------------------------------------------------------- */
-
-@font-face {
-  font-family: "Goudy Heavyface";
-  src: url("./fonts/goudy_heavyface_bt.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Avenir";
-  src: url("./fonts/avenir-light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Avenir";
-  src: url("./fonts/avenir-book.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Avenir";
-  src: url("./fonts/avenir-regular.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Avenir";
-  src: url("./fonts/avenir-heavy.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Avenir";
-  src: url("./fonts/avenir-black.ttf") format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* Kinship Design Kit 1.0.0, Kiduna v0.6. Original values preserved. Local WOFF2 fonts. */
+@font-face{font-family:"Goudy Heavyface";src:url("fonts/goudy_heavyface_bt.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Avenir";src:url("fonts/avenir-book.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Avenir";src:url("fonts/avenir-heavy.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root {
-  /* ---- Brand palette (from Corporate ID v1) --------------------------- */
-  /* Main */
-  --kin-navyblue:      #100E59;
-  --kin-darkblue:      #09073A;   /* deepest brand surface */
-  --kin-darkumber:     #4E3629;   /* warm neutral / umber */
-  --kin-skyblue:       #03CCD9;   /* accent */
-  --kin-orange:        #F7941D;   /* primary CTA (IP value ≈ #EB8000 live) */
-  --kin-gold:          #FFCA05;
-  --kin-lime:          #BEEF00;
-  --kin-magenta:       #EC008C;
+  /* ---- Brand palette -------------------------------------------------- */
+  /* PRIMARY BRAND TRIAD — espresso (below) + sky blue + sun gold.
+     Hierarchy = prominence, not permission: no color in this system has a
+     reserved use. See EXTENDING THE PALETTE below. */
+  --kin-skyblue:       #03CCD9;   /* primary CTA + brand */
+  --kin-skyblue-hover: #2FE0EA;
+  --kin-skyblue-soft:  rgba(3, 204, 217, 0.14);
+
+  /* SECONDARY / EARTH — warm browns carry surfaces + warmth.
+     Espresso is the third primary: the brand ground. */
+  --kin-camel:         #C19A6B;   /* signature warm neutral */
+  --kin-chocolate:     #6F4A2E;   /* mid chocolate, pairs with camel */
+  --kin-darkumber:     #4E3629;   /* mid umber */
+  --kin-espresso:      #1C140D;   /* almost-black brown — page ground */
+  --kin-aubergine:     #2A1A2B;   /* deep plum-brown alt ground */
+
+  /* KIDUNA MARK — sun gold is a primary; moon cream is the golden highlight. */
+  --kid-sun-gold:      #EAAA00;   /* Kiduna sun gold — logo + gold moments */
+  --kid-moon-cream:    #FFF6D5;   /* Kiduna moon cream — highlight on dark */
+
+  /* SECONDARY / MAGIC — mint sparks the system. */
+  --kin-mint:          #8FE6C6;
+  --kin-mint-soft:     rgba(143, 230, 198, 0.16);
+
+  /* ---- Extended palette — four brand-tuned ranges ----------------------
+     Warm, slightly muted, dark-UI native. Each range reads dim→bright so
+     charts, tags, and illustrations can pull a full ramp. */
+
+  /* VIOLETS — grown from the aubergine ground */
+  --kid-violet-deep:   #3F2270;   /* darkest usable violet surface */
+  --kid-violet:        #6536BB;   /* core violet accent */
+  --kid-violet-bright: #9D7BE8;   /* text-safe violet on dark */
+  --kid-lilac:         #D6C7F2;   /* highlight / tint */
+
+  /* GREENS — mint's family, warm-leaning */
+  --kid-forest:        #1F4D38;   /* deep green surface */
+  --kid-green:         #2F8C63;   /* core green */
+  --kid-jade:          #57C08F;   /* bright green, text-safe on dark */
+  --kid-sage:          #BCD3A6;   /* soft warm tint (mint stays the spark) */
+
+  /* ORANGES — bridging camel and sun gold */
+  --kid-ember:         #A94E1C;   /* burnt / deep orange */
+  --kid-orange:        #D97B2E;   /* core orange — warmer than the old neon */
+  --kid-apricot:       #F0A85C;   /* bright warm accent */
+  --kid-peach:         #F8D6AA;   /* tint / highlight */
+
+  /* BLUES — sky's deeper relatives */
+  --kid-midnight:      #14203E;   /* near-black blue surface */
+  --kid-indigo:        #33478F;   /* core deep blue */
+  --kid-blue:          #2FB4E0;   /* bright blue (from the brand gradient) */
+  --kid-powder:        #ABDCE8;   /* tint / highlight */
+
+  /* Neutrals + paper */
   --kin-cream-white:   #FFFFE6;   /* off-white paper */
   --kin-cream:         #F9DDB7;   /* warm cream */
   --kin-black:         #1E1F20;
+  --kin-grey:          #9094A3;
 
-  /* Extended accents */
-  --kin-accent-purple:       #6536BB;
-  --kin-accent-purple-scn:   #3F2270;
-  --kin-accent-chocobrown:   #5D4037;
-  --kin-accent-rusticbrown:  #8B4513;
-  --kin-accent-chestnut:     #7B3F00;
-  --kin-accent-darkblue:     #09073A;
-  --kin-grey:                #9094A3;
+  /* ---- EXTENDING THE PALETTE -------------------------------------------
+     PRIMARY: espresso, sky blue, sun gold. SECONDARY: mint, camel,
+     chocolate, aubergine, moon cream, cream white. EXTENDED: the four
+     ramps above. None are reserved for a purpose — any color may serve
+     any purpose. Only the Feedback colors below carry fixed meanings
+     (error / warning / complete).
+     Need a color that isn't here? Derive it, don't invent it:
+       new hue      oklch(from var(--kid-violet) l c 200)   — spin hue, keep l+c
+       deep step    color-mix(in oklch, <hue> 72%, var(--kin-espresso))
+       bright step  color-mix(in oklch, <hue> 70%, var(--kin-cream-white))
+       soft fill    color-mix(in srgb, <hue> 14%, transparent)
+     Anchor lightness/chroma to an existing ramp step so new colors sit
+     naturally beside the originals. Recipes: preview/colors-extending.html */
+
+  /* Legacy Kinship colors — DEPRECATED. The old neon values fought the warm
+     Kiduna ground; each now aliases its retuned replacement. */
+  --kin-navyblue:      var(--kid-midnight);
+  --kin-darkblue:      var(--kid-midnight);
+  --kin-orange:        var(--kid-orange);
+  --kin-gold:          #FFCA05;               /* survives as warning only */
+  --kin-lime:          var(--kid-sage);
+  --kin-magenta:       var(--kid-violet-bright);
+  --kin-accent-purple:      var(--kid-violet);
+  --kin-accent-purple-scn:  var(--kid-violet-deep);
+  --kin-accent-chocobrown:  #5D4037;
+  --kin-accent-rusticbrown: #8B4513;
+  --kin-accent-chestnut:    #7B3F00;
+
+  /* ---- Studio surface taxonomy ----------------------------------------
+     The Field distinguishes objects by hue + icon. Realm types color the
+     outermost Field; Element hues appear inside a Realm view. Sky stays
+     Ki's color — in the Field it marks only Actions/navigation. */
+  --studio-org:          var(--kid-sun-gold);      /* Organization — radial gold institution */
+  --studio-alliance:     #B99AE8;                  /* Alliance — lilac interlocking centers */
+  --studio-program:      #4FB6D8;                  /* Program — celestial recurring rhythm */
+  --studio-project:      #D97B2E;                  /* Project — fired finite ascent */
+  --studio-relationship: var(--kin-mint);          /* Relationship */
+  --studio-community:    #62C192;                  /* Community — jade gathered difference */
+  --studio-conceptual:   var(--kid-moon-cream);    /* Conceptual (nurtured) — dashed ring */
+  --studio-source:       var(--kin-camel);         /* Source (person) — cream ring */
+  --studio-actor:        #B99AE8;                  /* Actor (agent) — enamel lilac */
+  --studio-media:        #ABDCE8;                  /* Media (incl. Scenes) — pale celestial blue */
+  --studio-resource:     var(--kid-sun-gold);      /* Resources · $KIDUNA */
+  --studio-action:       var(--kin-skyblue);       /* Actions — sky, like Ki */
+  --studio-ground:       #0A0604;                  /* Field ground — canonical Studio lacquer */
+  --studio-ground-deep:  #060304;
+  --studio-surface:      #1C140D;
+  --studio-surface-raised: #271B11;
+  --studio-enamel-highlight: #FFF6D5;
+  --studio-wire:         #C19A6B;
+  --studio-wire-dark:    #6F4A2E;
+  --studio-live:         #8FE6C6;
+  /* Enamel construction (Studio Enamel v0.4 handoff) */
+  --studio-rim-thin: 2px; --studio-rim-regular: 3px; --studio-rim-threshold: 5px;
+  --studio-arc-opacity-max: 0.1; /* @kind other */ --studio-local-halo-opacity-max: 0.25; /* @kind other */
+  /* Semantic connections */
+  --studio-connection-resting-opacity: 0.12; /* @kind other */ --studio-connection-relevant-opacity: 0.32; /* @kind other */
+  --studio-connection-active-opacity: 0.68; /* @kind other */ --studio-connection-historical-opacity: 0.08; /* @kind other */
+  --studio-connection-line-resting: 1px; --studio-connection-line-active: 1.5px;
+  --studio-connection-node-small: 3px; --studio-connection-node-regular: 5px;
+  /* Celestial geometry */
+  --studio-geometry-resting-opacity: 0.08; /* @kind other */ --studio-geometry-relevant-opacity: 0.18; /* @kind other */
+  --studio-orbit-hairline: 1px; --studio-orbit-dash: 3px 7px; /* @kind other */
+  --studio-anchor-small: 6px; --studio-anchor-regular: 12px;
+  --studio-glint-small: 3px; --studio-glint-regular: 7px; --studio-glint-hero: 11px;
+  /* Motion */
+  --studio-breathe-duration: 7s; /* @kind other */ --studio-breathe-scale: 1.035; /* @kind other */
+  --studio-drift-duration: 16s; /* @kind other */ --studio-drift-distance: 8px;
+  --studio-orbit-duration-min: 16s; /* @kind other */
+  --studio-gather-duration: 900ms; /* @kind other */ --studio-gather-stagger: 135ms; /* @kind other */
+  --studio-path-pulse-duration: 4s; /* @kind other */
+  /* Navigation */
+  --studio-zoom-min: 0.7; /* @kind other */ --studio-zoom-max: 2.4; /* @kind other */
 
   /* Feedback */
   --kin-error:       #FF3A3A;
@@ -81,30 +141,62 @@
   --kin-complete:    #00EB75;
   --kin-warning:     #FFCA05;   /* gold doubles as warning */
 
-  /* Live-product orange (used in kinship.systems + kinship-exchange) */
-  --kin-orange-live:       #EB8000;
-  --kin-orange-live-hover: #FF9620;
-  --kin-orange-soft:       rgba(235, 128, 0, 0.14);
+  /* ---- Light & Magic — gradients, auras, bursts ------------------------
+     The system's atmosphere layer. Gradients paint hero moments; auras are
+     soft radial glows placed BEHIND content on dark grounds; bursts are
+     conic sun-rays drawn from the Kiduna mark. All effects sit on espresso/
+     aubergine — never on light surfaces. One effect per composition. */
+
+  /* Gradients — directional washes for heroes, covers, section markers */
+  --kid-gradient-brand:   linear-gradient(120deg, #03CCD9 0%, #2FB4E0 38%, #6536BB 100%); /* @kind other */ /* signature sky → indigo → violet */
+  --kid-gradient-aurora:  linear-gradient(120deg, #6536BB 0%, #03CCD9 52%, #57C08F 100%); /* @kind other */ /* violet → sky → jade */
+  --kid-gradient-meadow:  linear-gradient(120deg, #2F8C63 0%, #EAAA00 55%, #D97B2E 100%); /* @kind other */ /* green → sun gold → orange */
+  --kid-gradient-sunrise: linear-gradient(120deg, #EAAA00 0%, #D97B2E 55%, #A94E1C 100%); /* @kind other */ /* sun gold → ember */
+  --kid-gradient-dusk:    linear-gradient(160deg, #2A1A2B 0%, #3F2270 55%, #33478F 100%); /* @kind other */ /* aubergine → violet → indigo ground */
+  /* deprecated — too subtle; kept as aliases */
+  --kid-gradient-mint:    var(--kid-gradient-aurora); /* @kind other */
+  --kid-gradient-moonrise:var(--kid-gradient-meadow); /* @kind other */
+
+  /* Auras — radial glows behind logos, numbers, CTAs. Never as fills. */
+  --kid-aura-sky:    radial-gradient(closest-side, rgba(3,204,217,0.50), rgba(3,204,217,0.0) 74%); /* @kind other */
+  --kid-aura-gold:   radial-gradient(closest-side, rgba(234,170,0,0.46), rgba(234,170,0,0.0) 74%); /* @kind other */
+  --kid-aura-violet: radial-gradient(closest-side, rgba(122,74,210,0.55), rgba(101,54,187,0.0) 74%); /* @kind other */
+  --kid-aura-mint:   radial-gradient(closest-side, rgba(143,230,198,0.42), rgba(143,230,198,0.0) 74%); /* @kind other */
+
+  /* Bursts — conic sun-rays from the Kiduna mark. Pair with an aura of the
+     same hue; mask or fade the edges. */
+  --kid-burst-sun: repeating-conic-gradient(from 0deg, rgba(234,170,0,0.32) 0deg 6deg, rgba(234,170,0,0.0) 6deg 18deg); /* @kind other */
+  --kid-burst-sky: repeating-conic-gradient(from 0deg, rgba(3,204,217,0.28) 0deg 6deg, rgba(3,204,217,0.0) 6deg 18deg); /* @kind other */
+
+  /* Vignette — darkens edges of full-bleed imagery for text protection */
+  --kid-vignette: radial-gradient(ellipse at center, rgba(18,12,7,0.0) 46%, rgba(18,12,7,0.72) 100%); /* @kind other */
+
+  /* Legacy gradient aliases */
+  --kin-gradient-brand: var(--kid-gradient-brand); /* @kind other */
+  --kin-gradient-mint:  var(--kid-gradient-mint); /* @kind other */
 
   /* ---- Semantic tokens — dark theme (default) -------------------------- */
-  --bg:             var(--kin-darkblue);        /* page background */
-  --bg-deep:        #03011B;                    /* deeper edges / behind bg */
-  --surface:        #0A0D33;                    /* cards */
-  --surface-elev:   #100E59;                    /* elevated cards / navy */
-  --surface-muted:  rgba(255, 255, 255, 0.04);
+  --bg:             var(--kin-espresso);        /* deep-umber page ground */
+  --bg-deep:        #120C07;                    /* deeper edges / behind bg */
+  --surface:        #271B11;                    /* warm brown cards */
+  --surface-elev:   #33251A;                    /* elevated cards */
+  --surface-muted:  rgba(255, 248, 240, 0.04);
 
-  --fg:             #FFFFFF;                    /* primary text */
-  --fg-muted:       #CDCDCD;                    /* secondary text */
-  --fg-soft:        rgba(255, 255, 255, 0.60);  /* tertiary / captions */
-  --fg-dim:         rgba(255, 255, 255, 0.35);
+  --fg:             #FFFFE6;                    /* cream white text — never pure white */
+  --fg-muted:       #E0D3C4;                    /* secondary text */
+  --fg-soft:        rgba(255, 255, 230, 0.60);  /* tertiary / captions */
+  --fg-dim:         rgba(255, 251, 245, 0.35);
 
-  --border:         rgba(255, 255, 255, 0.12);
-  --border-strong:  rgba(255, 255, 255, 0.22);
-  --hairline:       rgba(144, 145, 166, 0.35);
+  --border:         rgba(255, 248, 240, 0.12);
+  --border-strong:  rgba(255, 248, 240, 0.22);
+  --hairline:       rgba(193, 154, 107, 0.30);  /* camel hairline */
 
-  --accent:         var(--kin-orange-live);
-  --accent-hover:   var(--kin-orange-live-hover);
-  --accent-soft:    var(--kin-orange-soft);
+  --accent:         var(--kin-skyblue);         /* primary CTA — sky */
+  --accent-hover:   var(--kin-skyblue-hover);
+  --accent-soft:    var(--kin-skyblue-soft);
+
+  --accent-warm:      var(--kin-camel);         /* warm secondary action */
+  --accent-warm-soft: rgba(193, 154, 107, 0.16);
 
   --link:           var(--kin-skyblue);
   --success:        var(--kin-complete);
@@ -113,6 +205,7 @@
   /* ---- Type system ---------------------------------------------------- */
   --font-display:   "Goudy Heavyface", "Goudy Old Style", Georgia, serif;
   --font-sans:      "Avenir", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+  --font-callout:   "IBM Plex Sans", "Avenir", ui-sans-serif, system-ui, sans-serif;
   --font-mono:      ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Scale — matches corporate ID body sizes (9/11/13/16px body, 20/24/30/54
@@ -128,10 +221,10 @@
   --fs-5xl:  54px;
   --fs-6xl:  72px;
 
-  --lh-tight:  1.05;
-  --lh-snug:   1.2;
-  --lh-body:   1.5;
-  --lh-loose:  1.7;
+  --lh-tight:  1.05; /* @kind other */
+  --lh-snug:   1.2;  /* @kind other */
+  --lh-body:   1.5;  /* @kind other */
+  --lh-loose:  1.7;  /* @kind other */
 
   --tracking-caps: 0.16em;   /* eyebrow labels */
 
@@ -154,64 +247,12 @@
   --radius-xl:   20px;
   --radius-pill: 9999px;
 
-  /* ---- Elevation — soft, cool shadows on dark ------------------------- */
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.35);
-  --shadow-md: 0 6px 20px rgba(3, 1, 27, 0.45);
-  --shadow-lg: 0 18px 48px rgba(3, 1, 27, 0.55);
-  --shadow-glow-accent: 0 0 0 1px rgba(235,128,0,0.35), 0 8px 28px rgba(235,128,0,0.18);
+  /* ---- Elevation — warm, deep shadows on umber ------------------------ */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.40);
+  --shadow-md: 0 6px 20px rgba(12, 7, 3, 0.50);
+  --shadow-lg: 0 18px 48px rgba(12, 7, 3, 0.60);
+  --shadow-glow-accent: 0 0 0 1px rgba(3,204,217,0.35), 0 8px 28px rgba(3,204,217,0.18);
   --shadow-glow-sky:    0 0 0 1px rgba(3,204,217,0.35), 0 8px 28px rgba(3,204,217,0.18);
+  --shadow-glow-warm:   0 0 0 1px rgba(193,154,107,0.40), 0 8px 28px rgba(193,154,107,0.16);
 }
 
-/* ---- Semantic element styles -------------------------------------------- */
-
-html, body { background: var(--bg); color: var(--fg); }
-
-body {
-  font-family: var(--font-sans);
-  font-size: var(--fs-base);
-  line-height: var(--lh-body);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-h1, h2, h3, h4, h5, h6,
-.kin-display {
-  font-family: var(--font-display);
-  font-weight: 400;         /* Goudy Heavyface is already heavy */
-  letter-spacing: 0;
-  line-height: var(--lh-tight);
-  color: var(--fg);
-}
-
-h1 { font-size: var(--fs-5xl); }
-h2 { font-size: var(--fs-3xl); line-height: var(--lh-snug); }
-h3 { font-size: var(--fs-2xl); line-height: var(--lh-snug); }
-h4 { font-size: var(--fs-xl);  line-height: var(--lh-snug); }
-h5 { font-size: var(--fs-lg);  line-height: var(--lh-snug); }
-h6 { font-size: var(--fs-base); line-height: var(--lh-snug); }
-
-p  { color: var(--fg-muted); }
-a  { color: var(--link); text-decoration: none; }
-a:hover { color: color-mix(in oklch, var(--link) 80%, white); }
-
-small, .kin-small { font-size: var(--fs-sm); color: var(--fg-soft); }
-
-code, pre, .kin-mono { font-family: var(--font-mono); font-size: 0.92em; }
-
-/* Signature Kinship move: italic serif phrase inside a display headline,
-   set in the brand orange. Used for emphasis in hero copy. */
-em.kin-emph, .kin-emph {
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--accent);
-}
-
-/* Eyebrow / caps label */
-.kin-eyebrow, .label-caps {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  color: var(--fg-soft);
-}
